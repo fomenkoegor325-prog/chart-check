@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разбор графика</title>
+<meta name="claude:search" content="Разбор скриншота торгового графика по фото. Пользователь загружает картинку и видит пару, таймфрейм, показания индикаторов и перевес за рост или падение. Это не гарантированный прогноз.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#132033;--mute:#5a6a80;--line:#cfd9e4;--up:#0a7d5a;--down:#c2334d;--btn:#1f4fd8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1826;--card:#18243a;--ink:#e8eef7;--mute:#9aabc2;--line:#2c3c58;--up:#35c795;--down:#ff6b84;--btn:#3b6cf0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1826;--card:#18243a;--ink:#e8eef7;--mute:#9aabc2;--line:#2c3c58;--up:#35c795;--down:#ff6b84;--btn:#3b6cf0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1rem}
+h1{font-size:2rem;font-weight:800;margin:0 0 .25rem}h2{font-size:1.15rem;margin:1.5rem 0 .5rem}
+p{margin:.4rem 0}.m{color:var(--mute)}
+label{display:block;border:2px dashed var(--line);border-radius:12px;padding:1.25rem;text-align:center;margin:1rem 0;background:var(--card)}
+input{max-width:100%}img{max-width:100%;border-radius:8px;margin-bottom:.75rem}
+button{width:100%;font:600 1.05rem inherit;font-family:inherit;padding:.85rem;border:0;border-radius:10px;background:var(--btn);color:#fff}
+button:disabled{opacity:.45}
+.bar{display:flex;height:1.1rem;border-radius:6px;overflow:hidden;background:var(--line)}
+.up{color:var(--up)}.down{color:var(--down)}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.5rem 0}
+.row b{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<h1>Мой трейдинг</h1>
+<p id="stats"></p>
+<button id="toScan">Разобрать новый график</button>
+<h2>История</h2>
+<div id="hist"></div>
+</section>
+<div id="scan" hidden>
+<button id="toHome">На главную</button>
+<h1>Разбор графика</h1>
+<p class="m">Загрузи скриншот, на котором видны пара, таймфрейм и индикаторы.</p>
+<label><input id="file" type="file" accept="image/*"></label>
+<img id="prev" alt="Твой график" hidden>
+<p><input id="key" type="password" placeholder="Ключ API (sk-ant-…)" autocomplete="off" style="width:100%;box-sizing:border-box;padding:.7rem"></p>
+<button id="go">Выбрать фото графика</button>
+<p id="status" role="status"></p>
+<section id="out"></section>
+</div>
+<p class="m">Это разбор картинки, а не гарантированный прогноз. Перевес индикаторов не равен вероятности: цена может пойти против всех сразу. Не ставь деньги, которые не готов потерять, и сначала проверь на демо-счёте.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let file=null,sample=null,busy=false;
+try{$("key").value=localStorage.getItem("key")||""}catch(e){}
+$("key").onchange=()=>{try{localStorage.setItem("key",$("key").value.trim())}catch(e){}};
+async function ask(prompt,img){
+  const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.onerror=no;f.readAsDataURL(img)});
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":$("key").value.trim(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:"claude-sonnet-5-6",max_tokens:4000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:img.type,data}},{type:"text",text:prompt}]}]})});
+  const j=await res.json();
+  if(!res.ok)throw new Error(j.error&&j.error.message||res.status);
+  const t=j.content.map(c=>c.text||"").join("");
+  return JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+}
+$("file").onchange=e=>{file=e.target.files[0]||null;$("out").textContent="";$("status").textContent="";if(file){$("prev").src=URL.createObjectURL(file);$("prev").hidden=false}else $("prev").hidden=true;$("go").disabled=busy;$("go").textContent=file?"Разобрать график":"Выбрать фото графика"};
+function add(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;$("out").append(el);return el}
+const word={up:"за рост",down:"за падение",neutral:"нейтрально"};
+$("go").onclick=async()=>{
+  if(!file){$("file").click();return}
+  busy=true;$("go").disabled=true;$("out").textContent="";$("status").textContent="Смотрю на график, это может занять до минуты…";
+  const shot=file;
+  try{
+    if(!$("key").value.trim()){$("status").textContent="Сначала вставь ключ API.";return}
+    const r=await ask('Разбери скриншот торгового графика. Пиши по-русски, просто. Используй только то, что реально видно; ничего не выдумывай. Не называй вероятность в процентах и не советуй ставить деньги. Ответь только JSON: {"ok":true если это читаемый график,"reason":"если нет, что переснять","pair":"пара или «не видно»","timeframe":"таймфрейм или «не видно»","indicators":[{"name":"","reading":"что показывает","vote":"up|down|neutral"}],"levels":"видимые поддержка и сопротивление","summary":"2 предложения","cancel":"что отменит этот сценарий"}. Если индикаторов нет, оцени тренд и свечи как отдельные пункты.',shot);
+    if(shot!==file){$("status").textContent="";return}
+    if(!r.ok){$("status").textContent=r.reason||"График не читается, сделай скриншот покрупнее.";return}
+    const list=Array.isArray(r.indicators)?r.indicators:[];
+    const up=list.filter(i=>i.vote==="up").length,down=list.filter(i=>i.vote==="down").length,n=list.length||1;
+    add("h2",r.pair+", "+r.timeframe);
+    add("p",up>down?"Перевес за рост":down>up?"Перевес за падение":"Явного перевеса нет, лучше подождать",up>down?"up":down>up?"down":"");
+    const bar=add("div","","bar");
+    [[up,"--up"],[down,"--down"]].forEach(([c,v])=>{const s=document.createElement("span");s.style.cssText="width:"+c/n*100+"%;background:var("+v+")";bar.append(s)});
+    add("p","За рост: "+up+", за падение: "+down+", всего пунктов: "+list.length,"m");
+    list.forEach(i=>{const row=add("div","","row"),a=document.createElement("span"),b=document.createElement("b");a.textContent=i.name+": "+i.reading;b.textContent=word[i.vote]||word.neutral;b.className=i.vote;row.append(a,b)});
+    add("h2","Уровни");add("p",r.levels);
+    add("h2","Итог");add("p",r.summary);
+    add("h2","Что отменит сценарий");add("p",r.cancel);
+    $("status").textContent="";
+    if(up!==down){log.unshift({t:Date.now(),pair:String(r.pair),tf:String(r.timeframe),dir:up>down?"рост":"падение",res:null});save();render()}
+  }catch(e){$("status").textContent="Не получилось: "+e.message}
+  finally{busy=false;$("go").disabled=false}
+};
+let log=[];
+try{const s=JSON.parse(localStorage.getItem("log"));if(Array.isArray(s))log=s}catch(e){}
+function save(){try{localStorage.setItem("log",JSON.stringify(log))}catch(e){}}
+function render(){
+  const done=log.filter(x=>x.res!==null),win=done.filter(x=>x.res).length;
+  $("stats").textContent=done.length?"Совпало "+win+" из "+done.length+" ("+Math.round(win/done.length*100)+"%)":"Пока нет отмеченных сигналов";
+  $("hist").textContent="";
+  log.forEach(x=>{
+    const box=document.createElement("div");box.className="row";box.style.flexWrap="wrap";
+    const t=document.createElement("span");
+    t.textContent=new Date(x.t).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+", "+x.pair+", "+x.tf+": "+x.dir+(x.res===null?"":x.res?". Совпало":". Не совпало");
+    box.append(t);
+    if(x.res===null)[["Совпало",true],["Не совпало",false]].forEach(([name,v])=>{const b=document.createElement("button");b.textContent=name;b.style.cssText="flex:1;padding:.5rem";b.onclick=()=>{x.res=v;save();render()};box.append(b)});
+    $("hist").append(box);
+  });
+}
+function show(scan){$("home").hidden=scan;$("scan").hidden=!scan;scrollTo(0,0)}
+$("toScan").onclick=()=>show(true);
+$("toHome").onclick=()=>show(false);
+render();
+</script>
+</body>
+</html>
