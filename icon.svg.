@@ -1,0 +1,32 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#000000"/>
+
+  <g stroke-width="7" stroke-linecap="round">
+    <g stroke="#00ed70" fill="#00ed70">
+      <path d="M75 310 V375 M75 330 V355" />
+      <path d="M135 275 V350 M135 295 V330" />
+      <path d="M195 235 V315 M195 250 V290" />
+      <path d="M255 195 V275 M255 210 V250" />
+      <path d="M315 155 V235 M315 170 V210" />
+      <path d="M375 110 V195 M375 130 V175" />
+      <path d="M435 65 V155 M435 85 V135" />
+    </g>
+    <g stroke="#ff202d" fill="#ff202d">
+      <path d="M105 295 V370 M105 310 V345" />
+      <path d="M165 260 V335 M165 280 V315" />
+      <path d="M225 220 V295 M225 235 V275" />
+      <path d="M285 180 V255 M285 195 V235" />
+      <path d="M345 145 V220 M345 160 V200" />
+      <path d="M405 95 V175 M405 115 V155" />
+    </g>
+  </g>
+
+  <text x="256" y="455"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="145"
+    font-weight="900"
+    fill="#ffffff"
+    letter-spacing="-8">TL</text>
+</svg>
