@@ -1,0 +1,22 @@
+
+{
+  "id": "./",
+  "name": "TRADE LAB",
+  "short_name": "TRADE LAB",
+  "description": "Учебная лаборатория для изучения рынков",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
