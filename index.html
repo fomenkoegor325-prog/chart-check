@@ -1,11 +1,15 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TRADE LAB</title>
 
 <style>
@@ -178,9 +182,7 @@ footer{
 
 <main>
 
-<!-- ГЛАВНАЯ -->
 <section class="page active" id="home">
-
   <div class="card hero">
     <span class="badge">● DEMO MODE</span>
     <h1 style="margin-top:14px">Привет, трейдер!</h1>
@@ -231,8 +233,6 @@ footer{
   </div>
 </section>
 
-
-<!-- СКАНЕР -->
 <section class="page" id="scanner">
   <h1>AI Scanner</h1>
   <p class="muted">Загрузи изображение графика для подготовки разбора.</p>
@@ -261,9 +261,7 @@ footer{
       <option>1 день</option>
     </select>
 
-    <button class="primary" id="analyze">
-      🔍 Подготовить разбор
-    </button>
+    <button class="primary" id="analyze">🔍 Подготовить разбор</button>
   </div>
 
   <div id="analysisResult" class="card hidden">
@@ -287,8 +285,6 @@ footer{
   </div>
 </section>
 
-
-<!-- ПАТТЕРНЫ -->
 <section class="page" id="patterns">
   <h1>Библиотека паттернов</h1>
   <p class="muted">Изучай графические фигуры и свечные модели.</p>
@@ -298,37 +294,31 @@ footer{
     <p class="muted">Графическая фигура, которая может указывать на ослабление восходящего тренда.</p>
     <span class="tag">РАЗВОРОТНАЯ МОДЕЛЬ</span>
   </div>
-
   <div class="card">
     <h3>📉 Двойная вершина</h3>
     <p class="muted">Фигура с двумя максимумами примерно на одном уровне.</p>
     <span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span>
   </div>
-
   <div class="card">
     <h3>📈 Двойное дно</h3>
     <p class="muted">Фигура с двумя минимумами примерно на одном уровне.</p>
     <span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span>
   </div>
-
   <div class="card">
     <h3>🔺 Восходящий треугольник</h3>
     <p class="muted">Фигура с горизонтальным сопротивлением и повышающимися минимумами.</p>
     <span class="tag">ПАТТЕРН ПРОДОЛЖЕНИЯ ИЛИ ПРОБОЯ</span>
   </div>
-
   <div class="card">
     <h3>🔻 Нисходящий треугольник</h3>
     <p class="muted">Фигура с горизонтальной поддержкой и понижающимися максимумами.</p>
     <span class="tag">ПАТТЕРН ПРОДОЛЖЕНИЯ ИЛИ ПРОБОЯ</span>
   </div>
-
   <div class="card">
     <h3>🕯️ Поглощение</h3>
     <p class="muted">Свечная модель, в которой тело новой свечи перекрывает тело предыдущей.</p>
     <span class="tag">СВЕЧНОЙ ПАТТЕРН</span>
   </div>
-
   <div class="card">
     <h3>🕯️ Молот</h3>
     <p class="muted">Свеча с небольшим телом и длинной нижней тенью. Контекст рынка очень важен.</p>
@@ -336,17 +326,12 @@ footer{
   </div>
 </section>
 
-
-<!-- ОБУЧЕНИЕ -->
 <section class="page" id="learn">
   <h1>Обучение</h1>
   <p class="muted">Твоя учебная библиотека.</p>
-
   <div id="lessonList"></div>
 </section>
 
-
-<!-- ИСТОРИЯ -->
 <section class="page" id="history">
   <h1>История разборов</h1>
   <p class="muted">Все сохранённые тобой скриншоты и записи.</p>
@@ -354,8 +339,6 @@ footer{
   <button class="secondary primary" onclick="clearHistory()">Очистить историю</button>
 </section>
 
-
-<!-- НАСТРОЙКИ -->
 <section class="page" id="settings">
   <h1>Настройки</h1>
   <div class="card">
@@ -380,7 +363,6 @@ footer{
 <footer>TRADE LAB · LEARN · ANALYZE · PRACTICE</footer>
 </main>
 
-
 <nav>
   <button class="active" data-page="home" onclick="showPage('home')">🏠<br>Главная</button>
   <button data-page="scanner" onclick="showPage('scanner')">📊<br>Сканер</button>
@@ -388,7 +370,6 @@ footer{
   <button data-page="learn" onclick="showPage('learn')">📚<br>Уроки</button>
   <button data-page="settings" onclick="showPage('settings')">⚙️<br>Настройки</button>
 </nav>
-
 
 <script>
 const $ = id => document.getElementById(id);
@@ -589,5 +570,16 @@ renderHistory();
 updateStats();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.log('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
+
