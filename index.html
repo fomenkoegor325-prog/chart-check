@@ -9,7 +9,6 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TRADE LAB</title>
 
 <style>
@@ -21,52 +20,44 @@
   --muted:#9aadc6;
   --blue:#6596ff;
   --line:#30435e;
-  --green:#35c795;
 }
-*{box-sizing:border-box}
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-header{
-  padding:22px 18px 12px;
-  max-width:650px;
-  margin:auto;
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--blue)}
-.subtitle{color:var(--muted);font-size:12px;margin-top:5px}
-main{max-width:650px;margin:auto;padding:12px 16px 100px}
-.page{display:none}
-.page.active{display:block}
-.card{
+header,main {max-width:650px;margin:auto}
+header {padding:22px 18px 12px}
+.logo {font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span {color:var(--blue)}
+.subtitle {color:var(--muted);font-size:12px;margin-top:5px}
+main {padding:12px 16px 100px}
+.page {display:none}
+.page.active {display:block}
+.card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:17px;
   padding:17px;
   margin-bottom:14px;
 }
-.hero{
-  background:linear-gradient(135deg,#203b68,#192943);
-  border:1px solid #385785;
-}
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:18px;margin:0 0 13px}
-h3{font-size:15px;margin:0 0 8px}
-p{line-height:1.5}
-.muted{color:var(--muted);font-size:13px}
-.badge{
+.hero {background:linear-gradient(135deg,#203b68,#192943)}
+h1 {font-size:25px;margin:0 0 8px}
+h2 {font-size:18px}
+h3 {font-size:15px}
+p {line-height:1.5}
+.muted {color:var(--muted);font-size:13px}
+.badge {
   display:inline-block;
   background:#173f39;
   color:#58ddb0;
   padding:5px 10px;
   border-radius:20px;
   font-size:11px;
-  font-weight:bold;
 }
-button{
+button {
   border:0;
   border-radius:11px;
   padding:13px;
@@ -76,31 +67,22 @@ button{
   color:white;
   background:var(--blue);
 }
-button:active{opacity:.75}
-.primary{width:100%;margin-top:10px}
-.secondary{background:var(--card2);border:1px solid var(--line)}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-}
-.tile{
+.primary {width:100%;margin-top:10px}
+.secondary {background:var(--card2);border:1px solid var(--line)}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:15px;
   padding:16px 12px;
-  cursor:pointer;
   min-height:100px;
+  cursor:pointer;
 }
-.tile .ico{font-size:25px;margin-bottom:10px}
-.tile b{display:block;font-size:14px}
-.tile small{color:var(--muted);font-size:11px}
-.stat{
-  font-size:24px;
-  font-weight:bold;
-  margin-top:5px;
-}
-input,select{
+.tile .ico {font-size:25px;margin-bottom:10px}
+.tile b {display:block;font-size:14px}
+.tile small {color:var(--muted);font-size:11px}
+.stat {font-size:24px;font-weight:bold;margin-top:5px}
+input,select {
   width:100%;
   padding:13px;
   background:var(--bg);
@@ -109,7 +91,7 @@ input,select{
   border-radius:10px;
   margin:7px 0;
 }
-.upload{
+.upload {
   display:block;
   text-align:center;
   border:2px dashed #49658d;
@@ -118,13 +100,9 @@ input,select{
   cursor:pointer;
   background:var(--card2);
 }
-.upload input{display:none}
-.preview{
-  width:100%;
-  border-radius:12px;
-  margin-top:12px;
-}
-nav{
+.upload input {display:none}
+.preview {width:100%;border-radius:12px;margin-top:12px}
+nav {
   position:fixed;
   bottom:0;
   left:0;
@@ -136,25 +114,17 @@ nav{
   padding:10px 4px calc(10px + env(safe-area-inset-bottom));
   z-index:5;
 }
-nav button{
+nav button {
   background:none;
   color:var(--muted);
   padding:7px 5px;
   font-size:11px;
   flex:1;
 }
-nav button.active{color:var(--blue)}
-.item{
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
-.item:last-child{border:0}
-.tag{
-  color:var(--blue);
-  font-size:12px;
-  font-weight:bold;
-}
-.warning{
+nav button.active {color:var(--blue)}
+.item {padding:13px 0;border-bottom:1px solid var(--line)}
+.tag {color:var(--blue);font-size:12px;font-weight:bold}
+.warning {
   background:#3b3020;
   border:1px solid #65502d;
   color:#f1d29a;
@@ -163,8 +133,8 @@ nav button.active{color:var(--blue)}
   font-size:12px;
   line-height:1.5;
 }
-.hidden{display:none!important}
-footer{
+.hidden {display:none!important}
+footer {
   text-align:center;
   color:var(--muted);
   font-size:11px;
@@ -177,7 +147,7 @@ footer{
 
 <header>
   <div class="logo">TRADE <span>LAB</span></div>
-  <div class="subtitle" id="subtitle">ТВОЯ ТОРГОВАЯ ЛАБОРАТОРИЯ</div>
+  <div class="subtitle">ТВОЯ ТОРГОВАЯ ЛАБОРАТОРИЯ</div>
 </header>
 
 <main>
@@ -187,31 +157,21 @@ footer{
     <span class="badge">● DEMO MODE</span>
     <h1 style="margin-top:14px">Привет, трейдер!</h1>
     <p class="muted">Изучай рынки, анализируй графики и тренируйся без реальных денег.</p>
-    <button class="primary" onclick="showPage('scanner')">
-      📷 Анализировать график
-    </button>
+    <button class="primary" onclick="showPage('scanner')">📷 Анализировать график</button>
   </div>
 
   <div class="grid">
     <div class="tile" onclick="showPage('scanner')">
-      <div class="ico">📊</div>
-      <b>AI Scanner</b>
-      <small>Разбор графиков</small>
+      <div class="ico">📊</div><b>AI Scanner</b><small>Разбор графиков</small>
     </div>
     <div class="tile" onclick="showPage('patterns')">
-      <div class="ico">🕯️</div>
-      <b>Паттерны</b>
-      <small>Фигуры и свечи</small>
+      <div class="ico">🕯️</div><b>Паттерны</b><small>Фигуры и свечи</small>
     </div>
     <div class="tile" onclick="showPage('learn')">
-      <div class="ico">📚</div>
-      <b>Обучение</b>
-      <small>Уроки трейдинга</small>
+      <div class="ico">📚</div><b>Обучение</b><small>Уроки трейдинга</small>
     </div>
     <div class="tile" onclick="showPage('history')">
-      <div class="ico">🕘</div>
-      <b>История</b>
-      <small>Твои разборы</small>
+      <div class="ico">🕘</div><b>История</b><small>Твои разборы</small>
     </div>
   </div>
 
@@ -229,13 +189,13 @@ footer{
 
   <div class="card">
     <h3>💡 Совет дня</h3>
-    <p class="muted">Не пытайся предсказать каждое движение цены. Сначала научись замечать тренды, уровни и подтверждения.</p>
+    <p class="muted">Не пытайся предсказать каждое движение цены. Сначала изучи тренды, уровни и подтверждения.</p>
   </div>
 </section>
 
 <section class="page" id="scanner">
   <h1>AI Scanner</h1>
-  <p class="muted">Загрузи изображение графика для подготовки разбора.</p>
+  <p class="muted">Загрузи скриншот графика для локального анализа.</p>
 
   <div class="card">
     <label class="upload">
@@ -261,11 +221,11 @@ footer{
       <option>1 день</option>
     </select>
 
-    <button class="primary" id="analyze">🔍 Подготовить разбор</button>
+    <button class="primary" id="analyze">🔍 Анализировать график</button>
   </div>
 
   <div id="analysisResult" class="card hidden">
-    <h2>Разбор графика</h2>
+    <h2>Результат анализа</h2>
     <div class="item">
       <span class="tag">ИНСТРУМЕНТ</span>
       <p id="resultPair"></p>
@@ -275,11 +235,16 @@ footer{
       <p id="resultTf"></p>
     </div>
     <div class="item">
-      <span class="tag">СТАТУС</span>
-      <p>Изображение загружено. AI-анализ пока не подключён.</p>
+      <span class="tag">НАПРАВЛЕНИЕ</span>
+      <h3 id="direction"></h3>
+      <p class="muted" id="detail"></p>
+    </div>
+    <div class="item">
+      <p id="greenCount"></p>
+      <p id="redCount"></p>
     </div>
     <div class="warning">
-      Это не торговый сигнал. Для автоматического распознавания графиков понадобится защищённый сервер с подключённой AI-моделью.
+      Это экспериментальный анализ цветов изображения, а не полноценный ИИ. Он может ошибаться и не является торговым сигналом.
     </div>
     <button class="primary" onclick="saveAnalysis()">💾 Сохранить в историю</button>
   </div>
@@ -288,42 +253,13 @@ footer{
 <section class="page" id="patterns">
   <h1>Библиотека паттернов</h1>
   <p class="muted">Изучай графические фигуры и свечные модели.</p>
-
-  <div class="card">
-    <h3>📈 Голова и плечи</h3>
-    <p class="muted">Графическая фигура, которая может указывать на ослабление восходящего тренда.</p>
-    <span class="tag">РАЗВОРОТНАЯ МОДЕЛЬ</span>
-  </div>
-  <div class="card">
-    <h3>📉 Двойная вершина</h3>
-    <p class="muted">Фигура с двумя максимумами примерно на одном уровне.</p>
-    <span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span>
-  </div>
-  <div class="card">
-    <h3>📈 Двойное дно</h3>
-    <p class="muted">Фигура с двумя минимумами примерно на одном уровне.</p>
-    <span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span>
-  </div>
-  <div class="card">
-    <h3>🔺 Восходящий треугольник</h3>
-    <p class="muted">Фигура с горизонтальным сопротивлением и повышающимися минимумами.</p>
-    <span class="tag">ПАТТЕРН ПРОДОЛЖЕНИЯ ИЛИ ПРОБОЯ</span>
-  </div>
-  <div class="card">
-    <h3>🔻 Нисходящий треугольник</h3>
-    <p class="muted">Фигура с горизонтальной поддержкой и понижающимися максимумами.</p>
-    <span class="tag">ПАТТЕРН ПРОДОЛЖЕНИЯ ИЛИ ПРОБОЯ</span>
-  </div>
-  <div class="card">
-    <h3>🕯️ Поглощение</h3>
-    <p class="muted">Свечная модель, в которой тело новой свечи перекрывает тело предыдущей.</p>
-    <span class="tag">СВЕЧНОЙ ПАТТЕРН</span>
-  </div>
-  <div class="card">
-    <h3>🕯️ Молот</h3>
-    <p class="muted">Свеча с небольшим телом и длинной нижней тенью. Контекст рынка очень важен.</p>
-    <span class="tag">СВЕЧНОЙ ПАТТЕРН</span>
-  </div>
+  <div class="card"><h3>📈 Голова и плечи</h3><p class="muted">Фигура, которая может указывать на ослабление восходящего тренда.</p><span class="tag">РАЗВОРОТНАЯ МОДЕЛЬ</span></div>
+  <div class="card"><h3>📉 Двойная вершина</h3><p class="muted">Два максимума примерно на одном уровне.</p><span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span></div>
+  <div class="card"><h3>📈 Двойное дно</h3><p class="muted">Два минимума примерно на одном уровне.</p><span class="tag">ВОЗМОЖНЫЙ РАЗВОРОТ</span></div>
+  <div class="card"><h3>🔺 Восходящий треугольник</h3><p class="muted">Горизонтальное сопротивление и повышающиеся минимумы.</p></div>
+  <div class="card"><h3>🔻 Нисходящий треугольник</h3><p class="muted">Горизонтальная поддержка и понижающиеся максимумы.</p></div>
+  <div class="card"><h3>🕯️ Поглощение</h3><p class="muted">Тело новой свечи перекрывает тело предыдущей.</p></div>
+  <div class="card"><h3>🕯️ Молот</h3><p class="muted">Свеча с небольшим телом и длинной нижней тенью.</p></div>
 </section>
 
 <section class="page" id="learn">
@@ -334,7 +270,7 @@ footer{
 
 <section class="page" id="history">
   <h1>История разборов</h1>
-  <p class="muted">Все сохранённые тобой скриншоты и записи.</p>
+  <p class="muted">Сохранённые записи.</p>
   <div id="historyList"></div>
   <button class="secondary primary" onclick="clearHistory()">Очистить историю</button>
 </section>
@@ -351,12 +287,12 @@ footer{
       <option value="ru">Русский</option>
       <option value="en">English</option>
     </select>
-    <p class="muted">Переключение языка интерфейса.</p>
+    <p class="muted">Русский — основной язык интерфейса.</p>
   </div>
   <div class="card">
     <h3>ℹ️ О приложении</h3>
-    <p class="muted">TRADE LAB — учебная лаборатория для изучения финансовых рынков и анализа графиков.</p>
-    <p class="muted">Версия 1.0</p>
+    <p class="muted">TRADE LAB — учебная лаборатория для изучения рынков и анализа графиков.</p>
+    <p class="muted">Версия 2.0</p>
   </div>
 </section>
 
@@ -384,6 +320,7 @@ function getData(key, fallback) {
 let history = getData('trade_history', []);
 let completed = getData('trade_lessons', []);
 let currentImage = null;
+let lastAnalysis = null;
 
 const lessons = [
   'Основы финансовых рынков',
@@ -478,21 +415,106 @@ $('analyze').onclick = () => {
     return;
   }
 
-  $('resultPair').textContent = $('pair').value || 'Не указано';
-  $('resultTf').textContent = $('timeframe').value;
-  $('analysisResult').classList.remove('hidden');
-  $('analysisResult').scrollIntoView({behavior:'smooth'});
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = 300;
+    canvas.height = 180;
+    ctx.drawImage(img, 0, 0, 300, 180);
+
+    const pixels = ctx.getImageData(0, 0, 300, 180).data;
+
+    let green = 0;
+    let red = 0;
+    let leftY = 0;
+    let rightY = 0;
+    let leftCount = 0;
+    let rightCount = 0;
+
+    for(let y = 0; y < 180; y += 2) {
+      for(let x = 0; x < 300; x += 2) {
+        const i = (y * 300 + x) * 4;
+        const r = pixels[i];
+        const g = pixels[i+1];
+        const b = pixels[i+2];
+
+        const isGreen = g > r * 1.25 && g > b * 1.1 && g > 65;
+        const isRed = r > g * 1.25 && r > b * 1.15 && r > 75;
+
+        if(isGreen || isRed) {
+          if(isGreen) green++;
+          if(isRed) red++;
+
+          if(x < 150) {
+            leftY += y;
+            leftCount++;
+          } else {
+            rightY += y;
+            rightCount++;
+          }
+        }
+      }
+    }
+
+    let direction = 'Недостаточно данных';
+    let detail = 'На изображении мало распознаваемых цветных элементов.';
+
+    if(leftCount > 5 && rightCount > 5) {
+      const left = leftY / leftCount;
+      const right = rightY / rightCount;
+
+      if(right < left - 5) {
+        direction = 'Возможное восходящее движение';
+        detail = 'Цветные элементы справа расположены в среднем выше.';
+      } else if(right > left + 5) {
+        direction = 'Возможное нисходящее движение';
+        detail = 'Цветные элементы справа расположены в среднем ниже.';
+      } else {
+        direction = 'Боковое движение или неопределённость';
+        detail = 'Заметного изменения положения не обнаружено.';
+      }
+    }
+
+    $('resultPair').textContent = $('pair').value || 'Не указано';
+    $('resultTf').textContent = $('timeframe').value;
+    $('direction').textContent = direction;
+    $('detail').textContent = detail;
+    $('greenCount').textContent = '🟢 Зелёные области: ' + green;
+    $('redCount').textContent = '🔴 Красные области: ' + red;
+
+    lastAnalysis = {
+      direction,
+      detail,
+      green,
+      red
+    };
+
+    $('analysisResult').classList.remove('hidden');
+    $('analysisResult').scrollIntoView({behavior:'smooth'});
+
+    URL.revokeObjectURL(url);
+  };
+
+  img.onerror = () => {
+    alert('Не удалось обработать изображение.');
+    URL.revokeObjectURL(url);
+  };
+
+  img.src = url;
 };
 
 function saveAnalysis() {
-  const file = $('chartFile').files[0];
-  if(!file) return;
+  if(!lastAnalysis) return;
 
   history.unshift({
     date: new Date().toLocaleString('ru-RU'),
     pair: $('pair').value || 'Без названия',
     tf: $('timeframe').value,
-    name: file.name
+    direction: lastAnalysis.direction
   });
 
   localStorage.setItem('trade_history', JSON.stringify(history));
@@ -524,11 +546,11 @@ function renderHistory() {
     info.className = 'muted';
     info.textContent = item.date + ' · ' + item.tf;
 
-    const name = document.createElement('p');
-    name.className = 'muted';
-    name.textContent = item.name;
+    const direction = document.createElement('p');
+    direction.className = 'muted';
+    direction.textContent = item.direction || 'Старый разбор';
 
-    box.append(title,info,name);
+    box.append(title,info,direction);
     list.append(box);
   });
 }
@@ -554,13 +576,18 @@ function toggleTheme() {
     document.documentElement.style.setProperty('--muted','#5a6a80');
     document.documentElement.style.setProperty('--line','#cfd9e4');
   } else {
-    location.reload();
+    document.documentElement.style.setProperty('--bg','#101827');
+    document.documentElement.style.setProperty('--card','#1b2940');
+    document.documentElement.style.setProperty('--card2','#22334e');
+    document.documentElement.style.setProperty('--text','#f1f5fc');
+    document.documentElement.style.setProperty('--muted','#9aadc6');
+    document.documentElement.style.setProperty('--line','#30435e');
   }
 }
 
 function changeLanguage(lang) {
   if(lang === 'en') {
-    alert('English interface is being prepared. Russian remains the main language for now.');
+    alert('English interface is being prepared. Русский пока основной язык.');
     $('language').value = 'ru';
   }
 }
@@ -582,4 +609,5 @@ if ('serviceWorker' in navigator) {
 
 </body>
 </html>
+
 
