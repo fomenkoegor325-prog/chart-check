@@ -3,122 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a0e">
+<meta name="theme-color" content="#050505">
 <title>TL — Trading Lab</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
- --bg:#080a0e;
- --panel:#10141c;
- --panel2:#151b25;
- --line:#222a36;
- --text:#f2f5fa;
- --muted:#8792a3;
- --green:#19d98b;
- --red:#ff5268;
- --gold:#e8bd65;
+ --bg:#050505;
+ --panel:#0d0d0d;
+ --panel2:#141414;
+ --line:#242424;
+ --text:#eeeeee;
+ --muted:#858585;
+ --green:#83b99c;
+ --red:#c77c83;
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:var(--bg);
  color:var(--text);
- font-family:Arial, sans-serif;
+ font-family:Arial,sans-serif;
  padding-bottom:90px;
 }
 button{font:inherit}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes softIn{
+ from{opacity:0;transform:translateY(6px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
 .topbar{
- height:68px;
+ height:66px;
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 20px;
+ padding:0 18px;
  border-bottom:1px solid var(--line);
- background:#0b0e13;
+ background:#080808;
 }
 .brand{
  display:flex;
  align-items:center;
  gap:10px;
- font-size:19px;
+ font-size:17px;
  font-weight:900;
  letter-spacing:1px;
 }
-.logo-t{color:#050608;text-shadow:0 0 1px #fff}
-.logo-l{color:#fff}
 .logo-box{
- width:38px;height:38px;
- border-radius:11px;
- background:#fff;
+ width:36px;
+ height:36px;
+ border-radius:9px;
+ background:#e8e8e8;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:22px;
+ font-size:21px;
  font-weight:1000;
 }
+.logo-t{color:#050505}
+.logo-l{color:#fff}
 .status{
- font-size:11px;
- color:var(--green);
- border:1px solid #1b6348;
- padding:7px 10px;
+ font-size:10px;
+ color:#b4c9bb;
+ border:1px solid #34463c;
+ padding:7px 9px;
  border-radius:20px;
 }
-main{padding:18px;max-width:760px;margin:auto}
+main{
+ padding:17px;
+ max-width:760px;
+ margin:auto;
+}
 .page{display:none}
-.page.active{display:block}
+.page.active{
+ display:block;
+ animation:pageIn .32s ease both;
+}
 .hero{
- background:linear-gradient(135deg,#151d28,#0c1119);
- border:1px solid #263343;
- border-radius:22px;
- padding:22px;
+ background:#0b0b0b;
+ border:1px solid #242424;
+ border-radius:17px;
+ padding:20px;
  overflow:hidden;
- position:relative;
- min-height:245px;
+ min-height:235px;
 }
 .eyebrow{
- color:var(--green);
- font-size:11px;
- letter-spacing:2px;
+ color:#b4c9bb;
+ font-size:10px;
+ letter-spacing:1.8px;
  font-weight:800;
 }
 .hero h1{
- font-size:31px;
- line-height:1.12;
- margin:13px 0 9px;
+ font-size:30px;
+ line-height:1.15;
+ margin:14px 0 9px;
  max-width:330px;
 }
 .hero p{
- color:#aab4c3;
+ color:#a0a0a0;
  font-size:13px;
  line-height:1.6;
  max-width:310px;
 }
 .hero-chart{
  width:100%;
- height:105px;
+ height:100px;
  margin-top:5px;
 }
 .primary{
- background:var(--green);
- color:#06140e;
+ background:#dedede;
+ color:#080808;
  border:0;
  padding:13px 17px;
- border-radius:11px;
- font-weight:900;
+ border-radius:9px;
+ font-weight:800;
  cursor:pointer;
  margin-top:10px;
+ transition:transform .18s ease,background .18s ease;
 }
+.primary:hover{
+ background:#fff;
+ transform:translateY(-1px);
+}
+button{
+ transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+button:active{transform:scale(.97)}
 .section-title{
- font-size:18px;
+ font-size:17px;
  font-weight:800;
  margin:25px 0 13px;
 }
 .card{
  background:var(--panel);
  border:1px solid var(--line);
- border-radius:16px;
+ border-radius:13px;
  padding:16px;
  margin-bottom:12px;
+ animation:softIn .28s ease both;
 }
 .muted{color:var(--muted)}
 .small{font-size:12px}
@@ -129,45 +159,81 @@ main{padding:18px;max-width:760px;margin:auto}
  margin-top:15px;
 }
 .stat{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:14px;
+ background:#0d0d0d;
+ border:1px solid #242424;
+ border-radius:12px;
  padding:14px;
 }
-.stat strong{display:block;font-size:21px;margin-top:7px}
-.green{color:var(--green)}
-.red{color:var(--red)}
+.stat strong{
+ display:block;
+ font-size:21px;
+ margin-top:7px;
+}
+.green{color:#a1c5ae}
+.red{color:#c98c91}
 input,select{
  width:100%;
- background:#090d13;
- border:1px solid #2a3442;
+ background:#090909;
+ border:1px solid #303030;
  color:white;
- border-radius:10px;
+ border-radius:9px;
  padding:13px;
  margin:7px 0;
  outline:none;
 }
 .upload{
- border:1px dashed #465466;
- background:#0c1118;
- border-radius:14px;
- padding:20px;
+ display:flex;
+ min-height:176px;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ border:1px dashed #414141;
+ background:#090909;
+ border-radius:12px;
+ padding:25px 16px;
  text-align:center;
  cursor:pointer;
+ transition:border-color .2s ease,background .2s ease;
 }
+.upload:hover{
+ border-color:#888;
+ background:#101010;
+}
+.upload-icon{
+ width:42px;
+ height:42px;
+ border:1px solid #333;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ color:#ddd;
+ font-size:23px;
+}
+.upload p{margin:0}
 .upload input{display:none}
+.upload-preview{
+ width:100%;
+ display:block;
+ border-radius:10px;
+ margin-top:14px;
+ animation:softIn .25s ease both;
+}
 .result{
- background:#0b1713;
- border:1px solid #1b6348;
- border-radius:13px;
+ background:#0d110f;
+ border:1px solid #34463c;
+ border-radius:12px;
  padding:14px;
  margin-top:12px;
+ animation:softIn .25s ease both;
 }
 .bottom-nav{
  position:fixed;
- bottom:0;left:0;right:0;
+ bottom:0;
+ left:0;
+ right:0;
  height:72px;
- background:#0b0e13;
+ background:rgba(8,8,8,.97);
  border-top:1px solid var(--line);
  display:flex;
  justify-content:space-around;
@@ -177,26 +243,31 @@ input,select{
 .nav-btn{
  background:none;
  border:0;
- color:#8290a2;
+ color:#777;
  font-size:10px;
  display:flex;
  flex-direction:column;
  align-items:center;
  gap:5px;
  cursor:pointer;
+ transition:color .2s ease,transform .2s ease;
 }
-.nav-btn span{font-size:20px}
-.nav-btn.active{color:var(--green)}
+.nav-btn span{
+ font-size:20px;
+ transition:transform .2s ease;
+}
+.nav-btn.active{color:#e8e8e8}
+.nav-btn.active span{transform:translateY(-2px)}
 .lesson{
- background:var(--panel);
- border:1px solid var(--line);
+ background:#0d0d0d;
+ border:1px solid #242424;
  padding:15px;
- border-radius:14px;
+ border-radius:12px;
  margin-bottom:10px;
 }
 .lesson button{
- background:#202b39;
- border:0;
+ background:#191919;
+ border:1px solid #303030;
  color:white;
  padding:10px 13px;
  border-radius:9px;
@@ -206,24 +277,29 @@ input,select{
  display:block;
  width:100%;
  text-align:left;
- background:#151d28;
+ background:#111;
  color:white;
- border:1px solid #303b4b;
+ border:1px solid #303030;
  padding:12px;
  border-radius:10px;
  margin:8px 0;
 }
-.answer.selected{border-color:var(--green)}
+.answer:hover,.lesson button:hover{
+ border-color:#777;
+ background:#191919;
+}
+.answer.selected{border-color:#aaa}
 .progress{
- height:7px;
- background:#26303c;
+ height:6px;
+ background:#262626;
  border-radius:10px;
  overflow:hidden;
 }
 .progress div{
  height:100%;
- background:var(--green);
+ background:#b4c9bb;
  width:0%;
+ transition:width .4s ease;
 }
 .history-item{
  display:flex;
@@ -242,7 +318,9 @@ input,select{
 
 <header class="topbar">
  <div class="brand">
-  <div class="logo-box"><span class="logo-t">T</span><span class="logo-l">L</span></div>
+  <div class="logo-box">
+   <span class="logo-t">T</span><span class="logo-l">L</span>
+  </div>
   TRADING LAB
  </div>
  <div class="status">● УЧЕБНЫЙ РЕЖИМ</div>
@@ -257,29 +335,22 @@ input,select{
   <p>Учебная платформа для изучения графиков, индикаторов и технического анализа. Без реальных сделок.</p>
 
   <svg class="hero-chart" viewBox="0 0 340 110" preserveAspectRatio="none">
-   <defs>
-    <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-     <stop offset="0%" stop-color="#19d98b" stop-opacity=".22"/>
-     <stop offset="100%" stop-color="#19d98b" stop-opacity="0"/>
-    </linearGradient>
-   </defs>
-   <path d="M0 85 L25 75 L50 81 L75 54 L100 62 L125 39 L150 49 L175 27 L200 35 L225 16 L250 29 L275 12 L300 20 L340 3 L340 110 L0 110Z" fill="url(#chartGlow)"/>
    <g stroke-width="2">
-    <path d="M25 42V87 M50 57V91 M75 36V68 M100 43V78 M125 20V58 M150 29V67 M175 12V44 M200 20V55 M225 4V34 M250 12V45 M275 0V28 M300 7V39" stroke="#19d98b"/>
+    <path d="M25 42V87 M50 57V91 M75 36V68 M100 43V78 M125 20V58 M150 29V67 M175 12V44 M200 20V55 M225 4V34 M250 12V45 M275 0V28 M300 7V39" stroke="#83b99c"/>
    </g>
    <g>
-    <rect x="20" y="58" width="10" height="19" rx="2" fill="#19d98b"/>
-    <rect x="45" y="67" width="10" height="14" rx="2" fill="#ff5268"/>
-    <rect x="70" y="43" width="10" height="19" rx="2" fill="#19d98b"/>
-    <rect x="95" y="52" width="10" height="17" rx="2" fill="#ff5268"/>
-    <rect x="120" y="29" width="10" height="21" rx="2" fill="#19d98b"/>
-    <rect x="145" y="39" width="10" height="18" rx="2" fill="#ff5268"/>
-    <rect x="170" y="20" width="10" height="18" rx="2" fill="#19d98b"/>
-    <rect x="195" y="28" width="10" height="17" rx="2" fill="#ff5268"/>
-    <rect x="220" y="10" width="10" height="17" rx="2" fill="#19d98b"/>
-    <rect x="245" y="18" width="10" height="17" rx="2" fill="#ff5268"/>
-    <rect x="270" y="6" width="10" height="17" rx="2" fill="#19d98b"/>
-    <rect x="295" y="12" width="10" height="18" rx="2" fill="#19d98b"/>
+    <rect x="20" y="58" width="10" height="19" rx="2" fill="#83b99c"/>
+    <rect x="45" y="67" width="10" height="14" rx="2" fill="#c77c83"/>
+    <rect x="70" y="43" width="10" height="19" rx="2" fill="#83b99c"/>
+    <rect x="95" y="52" width="10" height="17" rx="2" fill="#c77c83"/>
+    <rect x="120" y="29" width="10" height="21" rx="2" fill="#83b99c"/>
+    <rect x="145" y="39" width="10" height="18" rx="2" fill="#c77c83"/>
+    <rect x="170" y="20" width="10" height="18" rx="2" fill="#83b99c"/>
+    <rect x="195" y="28" width="10" height="17" rx="2" fill="#c77c83"/>
+    <rect x="220" y="10" width="10" height="17" rx="2" fill="#83b99c"/>
+    <rect x="245" y="18" width="10" height="17" rx="2" fill="#c77c83"/>
+    <rect x="270" y="6" width="10" height="17" rx="2" fill="#83b99c"/>
+    <rect x="295" y="12" width="10" height="18" rx="2" fill="#83b99c"/>
    </g>
   </svg>
 
@@ -291,7 +362,7 @@ input,select{
   <div class="stat"><span class="muted small">Уроки</span><strong id="homeLessons">0/10</strong></div>
   <div class="stat"><span class="muted small">Тесты</span><strong id="homeTests">0</strong></div>
   <div class="stat"><span class="muted small">Уровень</span><strong>Новичок</strong></div>
-  <div class="stat"><span class="muted small">Режим</span><strong class="green">Demo</strong></div>
+  <div class="stat"><span class="muted small">Режим</span><strong>Demo</strong></div>
  </div>
 
  <div class="section-title">Продолжить обучение</div>
@@ -309,10 +380,10 @@ input,select{
  <p class="muted small">Загрузи скриншот графика. Инструмент покажет примерную оценку цветов изображения. Это не прогноз и не настоящий ИИ-анализ.</p>
 
  <div class="card">
-  <label class="upload">
-   <div style="font-size:30px">＋</div>
+  <label class="upload" for="chartFile">
+   <span class="upload-icon">＋</span>
    <strong>Загрузить скриншот</strong>
-   <p class="muted small">Нажми, чтобы выбрать изображение</p>
+   <p class="muted small">Выбери изображение графика с устройства</p>
    <input type="file" id="chartFile" accept="image/*" onchange="analyzeChart(event)">
   </label>
   <div id="preview"></div>
@@ -324,77 +395,81 @@ input,select{
   <p class="muted small">Результат автоматического подсчёта цветов может ошибаться. Он не учитывает полноценную структуру рынка, новости и экономические события. Используй его только для обучения.</p>
  </div>
 </section><section class="page" id="indicators">
- <div class="eyebrow">TECHNICAL ANALYSIS</div>
- <h2>Индикаторы</h2>
- <p class="muted small">Основные инструменты технического анализа.</p>
+ <div class="section-head">
+  <h2>Индикаторы</h2>
+  <p class="muted">Основные инструменты технического анализа</p>
+ </div>
  <div class="card">
   <h3>RSI</h3>
-  <p class="muted">Индекс относительной силы. Помогает оценивать силу движения цены.</p>
-  <p class="small green">Выше 70 — часто рассматривают как зону перекупленности.</p>
-  <p class="small red">Ниже 30 — часто рассматривают как зону перепроданности.</p>
+  <p>Показывает силу и скорость изменения цены. Часто используют уровни 30 и 70, но они не дают гарантированного сигнала.</p>
  </div>
  <div class="card">
   <h3>MACD</h3>
-  <p class="muted">Индикатор, который помогает изучать направление и импульс движения рынка.</p>
+  <p>Помогает оценивать изменение импульса и возможное направление движения цены.</p>
  </div>
  <div class="card">
   <h3>EMA и SMA</h3>
-  <p class="muted">Скользящие средние сглаживают колебания цены и помогают изучать общий тренд.</p>
+  <p>Скользящие средние сглаживают колебания цены и помогают изучать тренд.</p>
  </div>
  <div class="card">
   <h3>Bollinger Bands</h3>
-  <p class="muted">Полосы Боллинджера показывают изменчивость цены относительно скользящей средней.</p>
+  <p>Полосы Боллинджера показывают относительную волатильность и положение цены относительно среднего значения.</p>
  </div>
  <div class="card">
   <h3>Volume</h3>
-  <p class="muted">Объём торгов показывает активность участников рынка за выбранный период.</p>
+  <p>Объём торгов показывает активность участников рынка за выбранный период.</p>
  </div>
 </section>
 
 <section class="page" id="patterns">
- <div class="eyebrow">CHART PATTERNS</div>
- <h2>Фигуры графика</h2>
- <p class="muted small">Распространённые модели, которые изучают при техническом анализе.</p>
+ <div class="section-head">
+  <h2>Фигуры графика</h2>
+  <p class="muted">Учись распознавать распространённые модели</p>
+ </div>
  <div class="card">
   <h3>Голова и плечи</h3>
-  <svg viewBox="0 0 300 110" width="100%">
-   <path d="M5 90 L45 60 L80 78 L145 15 L205 78 L250 60 L295 90" fill="none" stroke="#19d98b" stroke-width="3"/>
-   <path d="M5 95 H295" stroke="#8792a3" stroke-dasharray="4 4"/>
+  <svg viewBox="0 0 320 120" width="100%" aria-label="Схема головы и плеч">
+   <path d="M10 100 L55 45 L95 75 L160 15 L220 75 L265 45 L310 100" fill="none" stroke="#eeeeee" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M10 85 L310 85" stroke="#83b99c" stroke-dasharray="5 5" opacity=".8"/>
   </svg>
-  <p class="muted small">Модель, которую изучают как возможный сигнал изменения восходящего движения.</p>
+  <p class="muted">Три вершины: средняя обычно выше двух боковых. Фигура может указывать на ослабление прежнего тренда.</p>
  </div>
  <div class="card">
   <h3>Двойная вершина</h3>
-  <svg viewBox="0 0 300 110" width="100%">
-   <path d="M5 95 L65 25 L105 70 L175 25 L220 72 L295 90" fill="none" stroke="#ff5268" stroke-width="3"/>
+  <svg viewBox="0 0 320 110" width="100%">
+   <path d="M10 95 L70 25 L125 75 L190 25 L250 75 L310 95" fill="none" stroke="#eeeeee" stroke-width="2.5"/>
+   <path d="M70 25 L190 25" stroke="#c77c83" stroke-dasharray="5 5"/>
   </svg>
-  <p class="muted small">Фигура с двумя похожими максимумами. Её рассматривают в контексте предыдущего тренда.</p>
+  <p class="muted">Две похожие вершины. Возможный признак того, что покупателям становится сложнее двигать цену вверх.</p>
  </div>
  <div class="card">
   <h3>Треугольник</h3>
-  <svg viewBox="0 0 300 110" width="100%">
-   <path d="M5 20 L295 52 M5 100 L295 52" stroke="#19d98b" stroke-width="2" fill="none"/>
-   <path d="M5 20 L295 52 L5 100" fill="none" stroke="#8792a3" stroke-dasharray="4 4"/>
+  <svg viewBox="0 0 320 110" width="100%">
+   <path d="M10 20 L310 85 M10 95 L310 30" fill="none" stroke="#eeeeee" stroke-width="2.5"/>
+   <path d="M10 55 L310 55" stroke="#555" stroke-dasharray="4 5"/>
   </svg>
-  <p class="muted small">Фигура с постепенно сужающимся диапазоном колебаний цены.</p>
+  <p class="muted">Цена постепенно сужает диапазон колебаний. Направление выхода заранее неизвестно.</p>
  </div>
  <div class="card">
   <h3>Двойное дно</h3>
-  <svg viewBox="0 0 300 110" width="100%">
-   <path d="M5 15 L65 85 L115 48 L180 85 L235 40 L295 15" fill="none" stroke="#19d98b" stroke-width="3"/>
+  <svg viewBox="0 0 320 110" width="100%">
+   <path d="M10 20 L70 85 L130 45 L200 85 L260 20 L310 15" fill="none" stroke="#eeeeee" stroke-width="2.5"/>
+   <path d="M70 85 L200 85" stroke="#83b99c" stroke-dasharray="5 5"/>
   </svg>
-  <p class="muted small">Модель с двумя похожими минимумами. Не гарантирует дальнейший рост.</p>
+  <p class="muted">Две похожие впадины. Может указывать на попытку цены остановить снижение.</p>
  </div>
+ <p class="muted small">Фигуры не гарантируют будущего движения цены. Всегда изучай контекст графика.</p>
 </section>
 
 <section class="page" id="learn">
- <div class="eyebrow">TRADING ACADEMY</div>
- <h2>Академия</h2>
- <p class="muted small">Проходи уроки по порядку. После каждого урока — небольшой тест.</p>
+ <div class="section-head">
+  <h2>Академия</h2>
+  <p class="muted">Обучение с нуля — шаг за шагом</p>
+ </div>
  <div class="card">
-  <div class="row" style="display:flex;justify-content:space-between">
-   <strong>Общий прогресс</strong>
-   <strong id="progressText">0%</strong>
+  <div class="row between">
+   <strong>Твой прогресс</strong>
+   <span id="progressText" class="muted">0 из 10</span>
   </div>
   <div class="progress"><div id="progressBar"></div></div>
  </div>
@@ -403,132 +478,135 @@ input,select{
 </section>
 
 <section class="page" id="history">
- <div class="eyebrow">YOUR ACTIVITY</div>
- <h2>История</h2>
- <p class="muted small">Твой учебный прогресс на этом устройстве.</p>
+ <div class="section-head">
+  <h2>История обучения</h2>
+  <p class="muted">Завершённые уроки и результаты тестов</p>
+ </div>
  <div class="card">
-  <div class="stats">
-   <div><span class="muted small">Пройдено уроков</span><strong id="historyLessons">0</strong></div>
-   <div><span class="muted small">Пройдено тестов</span><strong id="historyTests">0</strong></div>
+  <div class="row between">
+   <span class="muted">Завершено уроков</span>
+   <strong id="historyLessons">0</strong>
+  </div>
+  <div class="row between">
+   <span class="muted">Пройдено тестов</span>
+   <strong id="historyTests">0</strong>
   </div>
  </div>
- <div class="section-title">Последние действия</div>
- <div id="historyList" class="card">
-  <p class="muted small">Пока здесь пусто. Пройди первый урок!</p>
- </div>
+ <div id="historyList"></div>
 </section>
 
 <section class="page" id="settings">
- <div class="eyebrow">PREFERENCES</div>
- <h2>Настройки</h2>
- <div class="card">
-  <h3>Trading Lab</h3>
-  <p class="muted small">Учебная версия приложения.</p>
-  <p class="small">Версия: 2.0</p>
-  <p class="small">Режим: обучение и демо-анализ.</p>
+ <div class="section-head">
+  <h2>Настройки</h2>
+  <p class="muted">Параметры приложения</p>
  </div>
  <div class="card">
-  <h3>Данные обучения</h3>
-  <p class="muted small">Прогресс сохраняется в памяти браузера на этом устройстве.</p>
-  <button class="answer" onclick="resetProgress()">Сбросить прогресс обучения</button>
+  <div class="row between">
+   <span>Версия приложения</span>
+   <span class="muted">2.0</span>
+  </div>
  </div>
  <div class="card">
-  <h3>Дисклеймер</h3>
-  <p class="muted small">Trading Lab предназначен для обучения. Информация в приложении не является финансовой рекомендацией. Результаты анализа не гарантируют будущего движения цены.</p>
+  <h3>Прогресс обучения</h3>
+  <p class="muted small">Можно сбросить завершённые уроки и результаты тестов.</p>
+  <button class="btn danger" onclick="resetProgress()">Сбросить прогресс</button>
+ </div>
+ <div class="card">
+  <h3>О приложении</h3>
+  <p class="muted small">TL Trading Lab — учебный проект для изучения финансовых рынков и анализа графиков. Материалы предназначены только для обучения. Приложение не является финансовым советником.</p>
  </div>
 </section>
-
 </main>
 
 <nav class="bottom-nav">
- <button class="nav-btn active" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
- <button class="nav-btn" onclick="showPage('scanner',this)"><span>⌁</span>Анализ</button>
- <button class="nav-btn" onclick="showPage('learn',this)"><span>▤</span>Уроки</button>
- <button class="nav-btn" onclick="showPage('patterns',this)"><span>⌁</span>Фигуры</button>
- <button class="nav-btn" onclick="showPage('history',this)"><span>◷</span>История</button>
- <button class="nav-btn" onclick="showPage('settings',this)"><span>⚙</span>Ещё</button>
+ <button class="nav-btn active" onclick="showPage('home',this)">Главная</button>
+ <button class="nav-btn" onclick="showPage('scanner',this)">Анализ</button>
+ <button class="nav-btn" onclick="showPage('learn',this)">Уроки</button>
+ <button class="nav-btn" onclick="showPage('patterns',this)">Фигуры</button>
+ <button class="nav-btn" onclick="showPage('history',this)">История</button>
+ <button class="nav-btn" onclick="showPage('settings',this)">Ещё</button>
 </nav>
 
 <script>
 const lessons = [
  {
   title:"Что такое финансовый рынок?",
-  text:"Финансовый рынок — это система, где участники покупают и продают активы. К ним относятся акции, валюты, облигации и криптовалюты. Цена меняется под влиянием спроса, предложения и других факторов.",
+  text:"Финансовый рынок — место, где люди и организации покупают и продают финансовые активы. Цена меняется под влиянием спроса и предложения. Если желающих купить становится больше относительно продавцов, цена может расти. Если продавцов становится больше, цена может снижаться.",
   questions:[
-   ["Что происходит на финансовом рынке?",["Покупка и продажа активов","Только обмен подарками","Только хранение денег"],0],
-   ["Что влияет на цену актива?",["Только цвет графика","Спрос и предложение","Время суток всегда"],1]
+   {q:"Что такое финансовый рынок?",a:["Место обмена финансовыми активами","Компьютерная игра","Банковская карта"],correct:0},
+   {q:"Что влияет на цену?",a:["Только время","Спрос и предложение","Цвет графика"],correct:1}
   ]
  },
  {
   title:"Что такое трейдинг?",
-  text:"Трейдинг — это изучение и совершение сделок с финансовыми активами. Для начала важно понимать устройство рынка, научиться читать графики и изучать риски. В этом курсе мы будем использовать только учебные примеры.",
+  text:"Трейдинг — это покупка и продажа активов с целью получить результат от изменения их цены. Для изучения трейдинга используют графики, анализируют информацию и учатся управлять риском. Начинать обучение безопаснее на исторических данных и демо-примерах, без реальных денег.",
   questions:[
-   ["Что изучает трейдер?",["Только оформление сайта","Движение цен и рынок","Только новости спорта"],1],
-   ["На чём будем практиковаться?",["На учебных примерах","На настоящие деньги","На случайных ставках"],0]
+   {q:"Что изучает трейдер?",a:["Изменение цены активов","Только погоду","Скорость интернета"],correct:0},
+   {q:"На чём лучше тренироваться новичку?",a:["На заёмные деньги","На демо-примерах","На случайных сделках"],correct:1}
   ]
  },
  {
   title:"Виды финансовых рынков",
-  text:"Существуют валютный рынок Forex, фондовый рынок, рынок сырья и рынок криптовалют. У каждого есть свои особенности, время активности и риски.",
+  text:"Существуют разные рынки: валютный, фондовый, товарный и криптовалютный. На фондовом рынке обращаются акции компаний. На криптовалютном — цифровые активы, например Bitcoin. У каждого рынка свои особенности и риски.",
   questions:[
-   ["К какому рынку относится Bitcoin?",["Фондовый","Криптовалютный","Рынок сырья"],1],
-   ["Что можно встретить на фондовом рынке?",["Акции компаний","Только валюту","Только золото"],0]
+   {q:"Bitcoin относится к какому рынку?",a:["Фондовому","Криптовалютному","Товарному"],correct:1},
+   {q:"Что такое акция?",a:["Доля в компании","Вид графика","Валюта страны"],correct:0}
   ]
  },
  {
   title:"Свечные графики",
-  text:"Японская свеча показывает открытие, закрытие, максимум и минимум цены за выбранный период. Тело свечи отражает разницу между открытием и закрытием, а тени показывают максимумы и минимумы.",
+  text:"Японская свеча показывает изменение цены за выбранный промежуток времени. Тело свечи отражает цены открытия и закрытия. Верхняя и нижняя тени показывают максимальную и минимальную цену за этот период. Цвета свечей часто обозначают рост или снижение.",
   questions:[
-   ["Что показывает тело свечи?",["Разницу открытия и закрытия","Только объём","Количество участников"],0],
-   ["Что показывают тени?",["Название актива","Максимум и минимум","Время работы биржи"],1]
+   {q:"Что показывает тело свечи?",a:["Открытие и закрытие","Только объём","Время суток"],correct:0},
+   {q:"Что показывают тени?",a:["Максимум и минимум","Количество трейдеров","Название актива"],correct:0}
   ]
  },
  {
-  title:"Тренд",
-  text:"Тренд — общее направление движения цены. Восходящий тренд характеризуется повышающимися максимумами и минимумами. Нисходящий — понижающимися. Боковое движение называют флэтом.",
+  title:"Что такое тренд?",
+  text:"Тренд — общее направление движения цены. Восходящий тренд характеризуется последовательным повышением максимумов и минимумов. Нисходящий — их снижением. Если цена движется примерно в горизонтальном диапазоне, это называют боковым движением или флэтом.",
   questions:[
-   ["Что характерно для восходящего тренда?",["Повышающиеся максимумы и минимумы","Только падение","Полное отсутствие движения"],0],
-   ["Как называют боковое движение?",["Импульс","Флэт","Разворот"],1]
+   {q:"Что характерно для восходящего тренда?",a:["Растущие максимумы и минимумы","Только падение","Полное отсутствие движения"],correct:0},
+   {q:"Как называется боковое движение?",a:["Импульс","Флэт","Разворот"],correct:1}
   ]
  },
  {
   title:"Поддержка и сопротивление",
-  text:"Поддержка — область, где цена ранее находила интерес покупателей. Сопротивление — область, где цена встречала интерес продавцов. Это зоны, а не точные линии и не гарантии разворота.",
+  text:"Поддержка — область, где снижение цены ранее замедлялось или останавливалось. Сопротивление — область, где рост цены ранее замедлялся. Это зоны, а не обязательно точные линии. Они могут меняться со временем.",
   questions:[
-   ["Что такое поддержка?",["Область возможного интереса покупателей","Название индикатора","Вид свечи"],0],
-   ["Сопротивление — это...",["Гарантия роста","Область возможного интереса продавцов","Время закрытия рынка"],1]
+   {q:"Что такое поддержка?",a:["Область возможной остановки снижения","Название индикатора","Максимальная цена дня"],correct:0},
+   {q:"Что такое сопротивление?",a:["Область возможной остановки роста","Объём торгов","Цена открытия"],correct:0}
   ]
  },
  {
-  title:"Индикаторы",
-  text:"Индикаторы — математические инструменты, которые рассчитываются на основе данных цены и иногда объёма. RSI, MACD и скользящие средние помогают анализировать рынок, но могут давать ошибочные сигналы.",
+  title:"Знакомство с индикаторами",
+  text:"Индикаторы — математические инструменты, которые рассчитываются на основе данных графика. RSI помогает изучать импульс, MACD — изменение импульса, а скользящие средние сглаживают цену. Ни один индикатор не предсказывает будущее с гарантией.",
   questions:[
-   ["На основе чего обычно рассчитываются индикаторы?",["Данных рынка","Цвета телефона","Случайных чисел"],0],
-   ["Гарантируют ли индикаторы верный прогноз?",["Да, всегда","Нет","Только ночью"],1]
+   {q:"На основе чего рассчитываются индикаторы?",a:["Данных рынка","Цвета телефона","Случайных чисел"],correct:0},
+   {q:"Гарантирует ли индикатор правильный прогноз?",a:["Да","Нет","Всегда ночью"],correct:1}
   ]
  },
  {
   title:"Таймфреймы",
-  text:"Таймфрейм — временной интервал одной свечи. Например, на графике M5 каждая свеча показывает пять минут, а на H1 — один час.",
+  text:"Таймфрейм — промежуток времени, который представляет одна свеча. Например, M5 означает пять минут, а H1 — один час. На разных таймфреймах один и тот же актив может выглядеть по-разному.",
   questions:[
-   ["Что означает M5?",["Пять минут","Пять часов","Пять дней"],0],
-   ["Что означает H1?",["Одна секунда","Один час","Одна неделя"],1]
+   {q:"Что означает M5?",a:["Пять минут","Пять часов","Пять дней"],correct:0},
+   {q:"Что означает H1?",a:["Один час","Одна минута","Один год"],correct:0}
   ]
  },
  {
   title:"Риск и осторожность",
-  text:"Рынок непредсказуем. Даже тщательно изученный график не гарантирует результат. Важно понимать, что можно ошибаться, не доверять обещаниям лёгкой прибыли и не использовать деньги, которые нельзя потерять. Для обучения достаточно демо-примеров.",
+  text:"Финансовые рынки непредсказуемы. Даже подробный анализ может оказаться ошибочным. Не стоит использовать заёмные деньги или пытаться быстро отыграть потери. Для обучения подходят демо-режимы и разбор исторических графиков без финансового риска.",
   questions:[
-   ["Гарантирует ли анализ прибыль?",["Да","Нет","Всегда при двух индикаторах"],1],
-   ["Как безопаснее изучать рынок новичку?",["С учебными примерами и демо","Сразу рисковать деньгами","Следовать обещаниям лёгкой прибыли"],0]
+   {q:"Может ли анализ ошибаться?",a:["Да","Нет","Только по выходным"],correct:0},
+   {q:"Как безопаснее изучать рынок?",a:["На демо-примерах","На заёмные деньги","Случайными ставками"],correct:0}
   ]
  },
  {
   title:"Повторение и основы анализа",
-  text:"Ты изучил основы: устройство рынка, свечи, тренды, уровни, индикаторы и таймфреймы. При анализе важно смотреть на общую картину и помнить, что ни одна фигура или комбинация индикаторов не даёт стопроцентного результата.",
+  text:"Ты познакомился с рынками, свечами, трендами, уровнями и индикаторами. При анализе важно смотреть на график целиком, учитывать разные таймфреймы и помнить, что ни одна модель не гарантирует результат. Главная цель обучения — понимать информацию, а не угадывать каждое движение.",
   questions:[
-   ["Что важно помнить при анализе?",["Сигналы не гарантируют результат","Любая фигура всегда работает","Можно игнорировать риск"],0],
-   ["Для чего предназначен этот курс?",["Для обучения основам","Для обещания прибыли","Для азартных ставок"],0]
+   {q:"Что важно учитывать при анализе?",a:["Только одну свечу","Контекст и весь график","Только цвет фона"],correct:1},
+   {q:"Что гарантирует правильный результат?",a:["Ни один инструмент","RSI","MACD"],correct:0}
   ]
  }
 ];let completed = JSON.parse(localStorage.getItem('tl_completed') || '[]');
@@ -541,40 +619,34 @@ function saveProgress(){
  localStorage.setItem('tl_completed',JSON.stringify(completed));
  localStorage.setItem('tl_tests',String(testCount));
  updateProgress();
+ renderHistory();
 }
 
 function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const current=document.querySelector('.page.active');
  const page=document.getElementById(id);
- if(page) page.classList.add('active');
+ if(!page || current===page) return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ page.classList.remove('active');
+ void page.offsetWidth;
+ page.classList.add('active');
+
  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
  if(btn) btn.classList.add('active');
  else{
   const nav=[...document.querySelectorAll('.nav-btn')];
-  const index={home:0,scanner:1,learn:2,patterns:3,history:4,settings:5}[id];
-  if(nav[index]) nav[index].classList.add('active');
+  const found=nav.find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"));
+  if(found) found.classList.add('active');
  }
  window.scrollTo({top:0,behavior:'smooth'});
- if(id==='learn') renderLessons();
- if(id==='history') renderHistory();
- updateProgress();
 }
 
 function updateProgress(){
  const count=completed.length;
- const percent=Math.round(count/lessons.length*100);
+ const text=document.getElementById('progressText');
  const bar=document.getElementById('progressBar');
- const txt=document.getElementById('progressText');
- if(bar) bar.style.width=percent+'%';
- if(txt) txt.textContent=percent+'%';
- const home=document.getElementById('homeLessons');
- const tests=document.getElementById('homeTests');
- const hl=document.getElementById('historyLessons');
- const ht=document.getElementById('historyTests');
- if(home) home.textContent=count+'/'+lessons.length;
- if(tests) tests.textContent=testCount;
- if(hl) hl.textContent=count;
- if(ht) ht.textContent=testCount;
+ if(text) text.textContent=count+' из '+lessons.length;
+ if(bar) bar.style.width=(count/lessons.length*100)+'%';
 }
 
 function renderLessons(){
@@ -583,34 +655,31 @@ function renderLessons(){
  list.innerHTML='';
  lessons.forEach((lesson,i)=>{
   const done=completed.includes(i);
-  const item=document.createElement('div');
-  item.className='lesson';
+  const item=document.createElement('button');
+  item.className='lesson-item';
   item.innerHTML=`
-   <div style="display:flex;justify-content:space-between;gap:8px">
-    <strong>${i+1}. ${lesson.title}</strong>
-    <span class="${done?'green':'muted'}">${done?'✓':'○'}</span>
-   </div>
-   <button onclick="openLesson(${i})">${done?'Повторить':'Открыть урок'}</button>
-  `;
+   <span class="lesson-number">${done?'✓':String(i+1).padStart(2,'0')}</span>
+   <span class="lesson-info">
+    <strong>${lesson.title}</strong>
+    <small>${done?'Завершён':'Урок · '+lesson.questions.length+' вопроса'}</small>
+   </span>
+   <span class="lesson-arrow">›</span>`;
+  item.onclick=()=>openLesson(i);
   list.appendChild(item);
  });
- updateProgress();
 }
 
 function openLesson(index){
  currentLesson=index;
- currentQuestion=0;
- currentScore=0;
  const lesson=lessons[index];
  const box=document.getElementById('lessonContent');
  box.innerHTML=`
-  <div class="card">
-   <div class="eyebrow">УРОК ${index+1} ИЗ ${lessons.length}</div>
-   <h3>${lesson.title}</h3>
-   <p style="line-height:1.7">${lesson.text}</p>
-   <button class="primary" onclick="startTest()">Перейти к тесту</button>
-  </div>
- `;
+  <div class="card lesson-detail">
+   <div class="muted small">УРОК ${index+1} ИЗ ${lessons.length}</div>
+   <h2>${lesson.title}</h2>
+   <p>${lesson.text}</p>
+   <button class="btn primary" onclick="startTest()">Пройти тест</button>
+  </div>`;
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -624,137 +693,134 @@ function renderQuestion(){
  const lesson=lessons[currentLesson];
  const q=lesson.questions[currentQuestion];
  const box=document.getElementById('lessonContent');
- let html=`
-  <div class="card">
-   <div class="eyebrow">ПРОВЕРОЧНЫЙ ТЕСТ</div>
-   <p class="muted small">Вопрос ${currentQuestion+1} из ${lesson.questions.length}</p>
-   <h3>${q[0]}</h3>
- `;
- q[1].forEach((answer,i)=>{
-  html+=`<button class="answer" onclick="answerQuestion(${i})">${answer}</button>`;
- });
- html+='</div>';
- box.innerHTML=html;
- box.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function answerQuestion(choice){
- const lesson=lessons[currentLesson];
- const q=lesson.questions[currentQuestion];
- const correct=choice===q[2];
- if(correct) currentScore++;
- const box=document.getElementById('lessonContent');
  box.innerHTML=`
   <div class="card">
-   <h3 class="${correct?'green':'red'}">${correct?'Верно!':'Не совсем правильно'}</h3>
-   <p>${correct?'Отличная работа!':'Правильный ответ: '+q[1][q[2]]}</p>
-   <button class="primary" onclick="nextQuestion()">Дальше</button>
-  </div>
- `;
+   <div class="muted small">ТЕСТ · ВОПРОС ${currentQuestion+1} ИЗ ${lesson.questions.length}</div>
+   <div class="progress"><div style="width:${(currentQuestion+1)/lesson.questions.length*100}%"></div></div>
+   <h3>${q.q}</h3>
+   <div class="answer-list">
+    ${q.a.map((answer,i)=>`<button class="answer-btn" onclick="answerQuestion(${i})">${answer}</button>`).join('')}
+   </div>
+   <p class="muted small" id="answerFeedback"></p>
+   <button class="btn primary hidden" id="nextQuestionBtn" onclick="nextQuestion()">Далее</button>
+  </div>`;
+}
+
+function answerQuestion(index){
+ const lesson=lessons[currentLesson];
+ const q=lesson.questions[currentQuestion];
+ const buttons=document.querySelectorAll('.answer-btn');
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct) b.classList.add('correct');
+  else if(i===index) b.classList.add('incorrect');
+ });
+ if(index===q.correct) currentScore++;
+ const feedback=document.getElementById('answerFeedback');
+ feedback.textContent=index===q.correct?'Верно!':'Пока неверно. Правильный ответ отмечен.';
+ const next=document.getElementById('nextQuestionBtn');
+ next.classList.remove('hidden');
 }
 
 function nextQuestion(){
  const lesson=lessons[currentLesson];
- currentQuestion++;
- if(currentQuestion<lesson.questions.length){
+ if(currentQuestion<lesson.questions.length-1){
+  currentQuestion++;
   renderQuestion();
   return;
  }
  testCount++;
  const passed=currentScore>=Math.ceil(lesson.questions.length/2);
- if(passed&&!completed.includes(currentLesson)){
+ if(passed && !completed.includes(currentLesson)){
   completed.push(currentLesson);
  }
  saveProgress();
- document.getElementById('lessonContent').innerHTML=`
+ const box=document.getElementById('lessonContent');
+ box.innerHTML=`
   <div class="card">
-   <div class="eyebrow">РЕЗУЛЬТАТ ТЕСТА</div>
-   <h2 class="${passed?'green':'red'}">${passed?'Урок пройден!':'Попробуй ещё раз'}</h2>
-   <p>Правильных ответов: ${currentScore} из ${lesson.questions.length}</p>
-   <p class="muted small">${passed?'Урок отмечен как завершённый.':'Повтори теорию и попробуй снова.'}</p>
-   <button class="primary" onclick="renderLessons()">К списку уроков</button>
-  </div>
- `;
+   <div class="muted small">РЕЗУЛЬТАТ ТЕСТА</div>
+   <h2>${passed?'Урок пройден!':'Попробуй ещё раз'}</h2>
+   <div class="result-score">${currentScore} / ${lesson.questions.length}</div>
+   <p class="muted">${passed?'Отличная работа. Прогресс сохранён.':'Повтори материал и попробуй снова.'}</p>
+   <button class="btn primary" onclick="renderLessons();document.getElementById('lessonContent').innerHTML='';">К списку уроков</button>
+   <button class="btn secondary" onclick="openLesson(${currentLesson})">Повторить урок</button>
+  </div>`;
  renderLessons();
 }
 
 function renderHistory(){
- const box=document.getElementById('historyList');
- if(!box) return;
- if(completed.length===0){
-  box.innerHTML='<p class="muted small">Пока здесь пусто. Пройди первый урок!</p>';
-  return;
- }
- box.innerHTML=completed.map(i=>`
-  <div class="history-item">
-   <span>${lessons[i].title}</span>
-   <span class="green">✓</span>
-  </div>
- `).join('');
+ const a=document.getElementById('historyLessons');
+ const b=document.getElementById('historyTests');
+ const list=document.getElementById('historyList');
+ if(a) a.textContent=completed.length;
+ if(b) b.textContent=testCount;
+ if(!list) return;
+ list.innerHTML=completed.length
+  ? completed.slice().sort((x,y)=>x-y).map(i=>`
+   <div class="card history-item">
+    <span class="muted small">УРОК ${i+1}</span>
+    <strong>${lessons[i].title}</strong>
+    <span class="muted small">Завершён</span>
+   </div>`).join('')
+  : '<div class="card muted">Пока нет завершённых уроков.</div>';
 }
 
 function resetProgress(){
- if(!confirm('Точно сбросить весь прогресс обучения?')) return;
+ if(!confirm('Сбросить весь прогресс обучения и результаты тестов?')) return;
  completed=[];
  testCount=0;
  saveProgress();
  renderLessons();
- renderHistory();
  document.getElementById('lessonContent').innerHTML='';
- alert('Прогресс сброшен.');
 }
 
 function analyzeChart(event){
- const file=event.target.files[0];
+ const file=event.target.files?.[0];
  if(!file) return;
  const preview=document.getElementById('preview');
  const result=document.getElementById('analysisResult');
- preview.innerHTML='';
- result.innerHTML='<p class="muted small">Обрабатываем изображение...</p>';
- const img=document.createElement('img');
- img.style.width='100%';
- img.style.borderRadius='12px';
- img.style.marginTop='12px';
- img.src=URL.createObjectURL(file);
- preview.appendChild(img);
+ if(!preview || !result) return;
 
- img.onload=()=>{
-  const canvas=document.createElement('canvas');
-  const ctx=canvas.getContext('2d');
-  canvas.width=100;
-  canvas.height=100;
-  ctx.drawImage(img,0,0,100,100);
-  const data=ctx.getImageData(0,0,100,100).data;
-  let green=0,red=0;
-  for(let i=0;i<data.length;i+=4){
-   const r=data[i],g=data[i+1],b=data[i+2];
-   if(g>r*1.25&&g>b*1.15&&g>75) green++;
-   if(r>g*1.25&&r>b*1.15&&r>75) red++;
-  }
-  const total=green+red;
-  if(total===0){
-   result.innerHTML='<div class="card"><p>Не удалось выделить зелёные и красные области. Попробуй другой скриншот.</p></div>';
-   return;
-  }
-  const gp=Math.round(green/total*100);
-  const rp=100-gp;
-  let conclusion='Цвета распределены примерно поровну.';
-  if(gp>55) conclusion='На изображении больше зелёных областей.';
-  if(rp>55) conclusion='На изображении больше красных областей.';
-  result.innerHTML=`
-   <div class="result">
-    <h3>Подсчёт цветов</h3>
-    <p class="green">Зелёные области: ${gp}%</p>
-    <p class="red">Красные области: ${rp}%</p>
-    <p>${conclusion}</p>
-    <p class="muted small">Это только подсчёт пикселей, а не определение тренда или прогноз направления цены.</p>
-   </div>
-  `;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  preview.innerHTML=`<img class="upload-preview" src="${e.target.result}" alt="Загруженный график">`;
+  result.innerHTML='<div class="muted">Изображение загружено. Выполняется учебный подсчёт цветов...</div>';
+
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement('canvas');
+   const ctx=canvas.getContext('2d');
+   canvas.width=100;
+   canvas.height=100;
+   ctx.drawImage(img,0,0,100,100);
+   const pixels=ctx.getImageData(0,0,100,100).data;
+   let red=0,green=0;
+   for(let i=0;i<pixels.length;i+=4){
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    if(r>g*1.25 && r>b*1.15 && r>80) red++;
+    if(g>r*1.15 && g>b*1.05 && g>65) green++;
+   }
+   const total=red+green;
+   let message='Недостаточно цветных пикселей для оценки.';
+   if(total>0){
+    const up=Math.round(green/total*100);
+    const down=100-up;
+    message=`Зелёные области: ${up}% · Красные области: ${down}%.<br><br><strong>Это подсчёт цветов, а не прогноз направления цены.</strong>`;
+   }
+   result.innerHTML=`<div class="card"><h3>Результат обработки</h3><p>${message}</p><p class="muted small">Метод не распознаёт свечи и не является искусственным интеллектом. Для обучения проверяй график самостоятельно.</p></div>`;
+  };
+  img.src=e.target.result;
  };
+ reader.readAsDataURL(file);
 }
 
-updateProgress();
-renderLessons();
+document.addEventListener('DOMContentLoaded',()=>{
+ const file=document.getElementById('chartFile');
+ if(file) file.addEventListener('change',analyzeChart);
+ updateProgress();
+ renderLessons();
+ renderHistory();
+});
 </script>
 </body>
 </html>
