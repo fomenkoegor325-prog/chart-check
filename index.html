@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>TL — Trading Lab</title>
+<style>
+:root{--bg:#050608;--panel:#0c0e12;--line:#242831;--text:#f4f5f7;--muted:#9299a5;--red:#ff1838;--green:#00ed83;--blue:#43b7ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#17191e 0%,var(--bg) 42%);color:var(--text);font-family:Arial,sans-serif}
+header,main{width:min(100%,680px);margin:auto}
+header{padding:18px 18px 8px}
+.topline{display:flex;justify-content:space-between}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:bold}
+.brand{display:flex;align-items:center;gap:12px;margin:18px 0}
+.mark{font-size:65px;font-weight:950;letter-spacing:-8px}
+.mark .t{color:#010203;text-shadow:1px 0 #343943,-1px 0 #171a20,0 1px #343943}
+.mark .l{color:#fff;text-shadow:0 0 10px #fff8}
+.brandcopy{border-left:2px solid var(--red);padding-left:12px}
+.brandcopy b{font-size:12px;letter-spacing:4px}
+.brandcopy span{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.hero{position:relative;overflow:hidden;min-height:180px;border:1px solid #252a32;border-radius:20px;background:linear-gradient(115deg,#090b0f,#171c24,#07080a)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 37px,#ffffff08 38px),linear-gradient(0deg,#ff183811,transparent 55%)}
+.hero-copy{position:relative;z-index:2;padding:22px;max-width:55%}
+.hero-copy strong{font-size:17px}
+.hero-copy p{font-size:12px;color:#aab0ba;line-height:1.5}
+.car{position:absolute;width:60%;right:-2%;bottom:0}
+main{padding:12px 15px 100px}
+.page{display:none}
+.page.active{display:block}
+.card{background:linear-gradient(145deg,#101318,#090b0e);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px}
+h1{font-size:24px;margin:8px 0}
+h2{font-size:18px}
+h3{font-size:14px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#062719;color:#64f3ad;font-size:10px}
+button{border:0;border-radius:12px;padding:13px 15px;font-size:13px;font-weight:bold;cursor:pointer;color:white;background:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{width:100%;margin-top:10px;background:linear-gradient(100deg,#a9001d,#ff1738,#b50021)}
+.secondary{background:#151920;border:1px solid #303640}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#0c0f13;border:1px solid var(--line);border-radius:15px;padding:15px;min-height:95px;cursor:pointer}
+.tile .ico{font-size:22px;margin-bottom:8px}
+.tile b{display:block;font-size:13px}
+.tile small{color:var(--muted);font-size:11px}
+.stat{font-size:26px;font-weight:900;margin-top:6px}
+.upload{display:block;text-align:center;border:1.5px dashed #555d69;border-radius:15px;padding:24px 12px;background:#090b0f}
+.upload input{display:none}
+.upload .ico{font-size:32px}
+input,select,textarea{width:100%;padding:13px;background:#080a0d;color:white;border:1px solid #303640;border-radius:10px;margin:7px 0 12px;font:inherit}
+label{font-size:12px;color:#c5cbd4}
+.preview{width:100%;max-height:300px;object-fit:contain;background:#050608;border-radius:12px;margin-top:12px}
+.hidden{display:none!important}
+.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #20242b;font-size:12px}
+.metric span:first-child{color:var(--muted)}
+.trend{display:flex;align-items:center;gap:12px;padding:16px 0}
+.trendicon{font-size:34px;color:var(--green)}
+.status{color:var(--green);font-size:12px}
+.note{background:#201b10;border:1px solid #574522;color:#e9d39c;padding:12px;border-radius:12px;font-size:11px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#080a0dee;backdrop-filter:blur(16px);border-top:1px solid #252a32;display:flex;justify-content:space-around;padding:8px 3px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;color:#89909b;padding:7px 3px;font-size:10px;flex:1}
+nav button.active{color:var(--red);background:#ff183812}
+footer{text-align:center;color:#646b76;font-size:10px;padding:18px}
+.lesson-card{padding:0;overflow:hidden}
+.lesson-head{padding:15px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.lesson-number{width:34px;height:34px;border-radius:10px;background:#1a1e26;display:grid;place-items:center;color:#ff5269;font-weight:bold;flex:none}
+.lesson-head h3{margin:0 0 5px}
+.lesson-head p{margin:0}
+.lesson-head .arrow{margin-left:auto;color:#9299a5}
+.lesson-body{border-top:1px solid var(--line);padding:16px}
+.lesson-body h4{font-size:13px;margin:18px 0 6px}
+.lesson-body p,.lesson-body li{font-size:13px;line-height:1.6;color:#c4cad3}
+.lesson-body ul{padding-left:20px}
+.example{background:#080b10;border:1px solid #252b35;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#dce1e8}
+.quiz-option{display:block;width:100%;text-align:left;background:#12161d;border:1px solid #303640;margin:8px 0;padding:12px;border-radius:10px;font-weight:normal}
+.quiz-option.correct{border-color:var(--green);background:#062719}
+.quiz-option.wrong{border-color:var(--red);background:#2a0b12}
+.quiz-feedback{font-size:12px;padding:10px;border-radius:9px;margin-top:8px}
+.progress-track{height:7px;background:#20242b;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff1838,#00ed83);width:0}
+.lesson-complete{color:var(--green);font-size:11px}
+@media(min-width:520px){.hero{min-height:210px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><span class="eyebrow">TRADING LAB / EDUCATION</span><span class="muted">TL SYSTEM</span></div>
+ <div class="brand"><div class="mark"><span class="t">T</span><span class="l">L</span></div><div class="brandcopy"><b>TRADING LAB</b><span>АНАЛИЗИРУЙ. УЧИСЬ. ПРАКТИКУЙСЯ.</span></div></div>
+ <div class="hero"><div class="hero-copy"><strong>АНАЛИЗ ГРАФИКОВ</strong><p>Учебная лаборатория технического анализа. Без реальных сделок.</p></div>
+ <svg class="car" viewBox="0 0 520 230" aria-label="Чёрный роскошный внедорожник">
+ <defs><linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#343a43"/><stop offset=".35" stop-color="#090b0e"/><stop offset="1" stop-color="#020304"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#111820"/><stop offset=".5" stop-color="#29313b"/><stop offset="1" stop-color="#080b10"/></linearGradient></defs>
+ <ellipse cx="285" cy="197" rx="220" ry="15" fill="#000" opacity=".8"/>
+ <path d="M46 160 L63 126 Q75 113 111 107 L166 66 Q184 51 225 48 L337 49 Q366 52 391 79 L440 112 Q465 119 478 141 L485 172 L466 184 L64 184 L42 174Z" fill="url(#body)" stroke="#555d67" stroke-width="2"/>
+ <path d="M178 68 Q190 57 225 56 L333 57 Q355 59 374 82 L395 108 L145 108Z" fill="url(#glass)" stroke="#555d67" stroke-width="2"/>
+ <path d="M267 57 L266 108 M344 61 L366 108" stroke="#707782" stroke-width="2" opacity=".55"/>
+ <path d="M65 132 L139 117 L400 117 L453 133" fill="none" stroke="#707782" stroke-width="2"/>
+ <rect x="70" y="130" width="72" height="19" rx="5" fill="#aebdca"/>
+ <rect x="75" y="134" width="62" height="9" rx="3" fill="#eaf3ff"/>
+ <rect x="416" y="129" width="39" height="17" rx="5" fill="#c6d9eb"/>
+ <rect x="420" y="133" width="31" height="8" rx="3" fill="#ff203d"/>
+ <path d="M155 151 L406 151" stroke="#555e69" stroke-width="2"/>
+ <rect x="230" y="119" width="78" height="26" rx="3" fill="#080a0d" stroke="#6b737d"/>
+ <text x="269" y="136" fill="#d2d7de" font-size="10" text-anchor="middle">MANSORY</text>
+ <circle cx="142" cy="176" r="31" fill="#030405" stroke="#737b85" stroke-width="5"/>
+ <circle cx="142" cy="176" r="17" fill="#171c23" stroke="#a1a8b1" stroke-width="2"/>
+ <circle cx="142" cy="176" r="5" fill="#c5ccd4"/>
+ <circle cx="402" cy="176" r="31" fill="#030405" stroke="#737b85" stroke-width="5"/>
+ <circle cx="402" cy="176" r="17" fill="#171c23" stroke="#a1a8b1" stroke-width="2"/>
+ <circle cx="402" cy="176" r="5" fill="#c5ccd4"/>
+ <path d="M55 184 L468 184" stroke="#ff1838" stroke-width="2" opacity=".55"/>
+ </svg></div>
+</header>
+<main>
+<section class="page active" id="home">
+ <div class="card"><span class="pill">● УЧЕБНЫЙ РЕЖИМ</span><h1>Добро пожаловать в TL</h1><p class="muted">Изучай графики, тренды и индикаторы. Результаты носят учебный характер.</p><button class="primary" onclick="showPage('scanner')">ОТКРЫТЬ АНАЛИЗ ГРАФИКА</button></div>
+ <div class="grid">
+  <div class="tile" onclick="showPage('scanner')"><div class="ico">▥</div><b>Анализ графика</b><small>Загрузить скриншот</small></div>
+  <div class="tile" onclick="showPage('indicators')"><div class="ico">∿</div><b>Индикаторы</b><small>SMA и EMA</small></div>
+  <div class="tile" onclick="showPage('patterns')"><div class="ico">⌁</div><b>Паттерны</b><small>Фигуры и свечи</small></div>
+  <div class="tile" onclick="showPage('learn')"><div class="ico">▤</div><b>Обучение</b><small>Полноценная академия</small></div>
+ </div>
+ <h2>Моя статистика</h2><div class="grid"><div class="card"><div class="muted">Разборов сохранено</div><div class="stat" id="total">0</div></div><div class="card"><div class="muted">Уроков пройдено</div><div class="stat" id="lessonsDone">0/10</div></div></div>
+</section>
+<section class="page" id="scanner">
+ <h1>Анализ графика</h1><p class="muted">Загрузи изображение для предварительного просмотра.</p>
+ <div class="card"><label class="upload"><div class="ico">▧</div><b>Загрузить скриншот графика</b><p class="muted">Выбрать изображение из галереи</p><input type="file" id="chartFile" accept="image/*"></label><img id="preview" class="preview hidden" alt="Предпросмотр графика"><label>Инструмент</label><input id="pair" placeholder="Например, BTC/USD"><label>Таймфрейм</label><select id="timeframe"><option>1 минута</option><option>5 минут</option><option>15 минут</option><option>30 минут</option><option>1 час</option><option>4 часа</option><option>1 день</option></select><button class="primary" id="analyze">ПРЕДВАРИТЕЛЬНЫЙ РАЗБОР</button></div>
+ <div id="analysisResult" class="card hidden"><div class="status">● ГОТОВО</div><div class="trend"><span class="trendicon">⌁</span><b id="direction">—</b></div><div class="metric"><span>Зелёные области</span><strong id="greenCount">—</strong></div><div class="metric"><span>Красные области</span><strong id="redCount">—</strong></div><p class="muted" id="detail"></p><div class="note">Это подсчёт цветных пикселей, а не распознавание реальных свечей или прогноз.</div><button class="secondary primary" onclick="saveAnalysis()">СОХРАНИТЬ В ИСТОРИЮ</button></div>
+</section>
+<section class="page" id="indicators"><h1>Индикаторы</h1><p class="muted">Введи цены закрытия от старой к новой через запятую.</p><div class="card"><label>Цены закрытия</label><textarea id="prices" rows="4" placeholder="100, 101, 102, 99, 103, 105"></textarea><button class="primary" onclick="calculateAverages()">РАССЧИТАТЬ SMA И EMA</button></div><div id="averageResult" class="card hidden"><h2>Результаты расчёта</h2><div id="averageRows"></div><p class="muted">Для каждого периода требуется соответствующее количество цен.</p></div><div class="card"><h3>SMA — простая средняя</h3><p class="muted">Среднее арифметическое последних N цен закрытия.</p><h3>EMA — экспоненциальная средняя</h3><p class="muted">Средняя, которая сильнее учитывает свежие цены.</p></div></section>
+<section class="page" id="patterns"><h1>Паттерны</h1><div class="card"><h3>Голова и плечи</h3><p class="muted">Три вершины, средняя выше двух боковых.</p></div><div class="card"><h3>Двойная вершина и дно</h3><p class="muted">Два близких максимума или минимума.</p></div><div class="card"><h3>Треугольники</h3><p class="muted">Сужающийся диапазон движения цены.</p></div><div class="card"><h3>Молот и поглощение</h3><p class="muted">Свечные модели, которые изучают вместе с контекстом рынка.</p></div></section>
+<section class="page" id="learn">
+ <h1>Академия TL</h1><p class="muted">10 последовательных уроков. В каждом — теория, пример и небольшой тест. Прогресс сохраняется на устройстве.</p>
+ <div class="card"><div class="metric"><span>Общий прогресс</span><strong id="progressText">0 из 10</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><p class="muted">Проходи уроки по порядку. Следующий урок открывается после успешного теста предыдущего.</p></div>
+ <div id="lessonList"></div>
+ <div class="note">Академия предназначена для обучения. Тесты проверяют понимание терминов, а не готовность к реальным сделкам.</div>
+</section>
+<section class="page" id="history"><h1>История</h1><p class="muted">Сохранённые разборы.</p><div id="historyList"></div><button class="secondary primary" onclick="clearHistory()">ОЧИСТИТЬ ИСТОРИЮ</button></section>
+<section class="page" id="settings"><h1>Настройки</h1><div class="card"><h3>О приложении</h3><p class="muted">TL — Trading Lab. Учебный инструмент технического анализа.</p><p class="muted">ИИ-модель пока не подключена. Не вводи сюда пароли и секретные ключи API.</p></div></section>
+<footer>TL · TRADING LAB · УЧИСЬ НА ДЕМО-ДАННЫХ</footer>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home')">⌂<br>Главная</button><button data-page="scanner" onclick="showPage('scanner')">▥<br>Анализ</button><button data-page="indicators" onclick="showPage('indicators')">∿<br>Средние</button><button data-page="learn" onclick="showPage('learn')">▤<br>Обучение</button><button data-page="history" onclick="showPage('history')">◷<br>История</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+let history=read('trade_history',[]),completed=read('trade_lessons',[]),currentImage=null,lastAnalysis=null,openLessonId=null,quizAnswers={};
+const lessons=[
+{title:'Знакомство с рынком и графиком',goal:'Понять, что показывает график и из чего он состоит.',theory:[['Что такое график','График показывает, как менялась цена инструмента за выбранный промежуток времени. По горизонтали обычно расположено время, по вертикали — цена.'],['Таймфрейм','Таймфрейм — длительность одной свечи. Например, на графике 1H каждая свеча показывает движение за один час, а на 5M — за пять минут.'],['Цена и объём','Цена показывает стоимость инструмента. Объём отражает количество сделок или активности за период — точное значение зависит от площадки.']],example:'Представь график BTC/USD на таймфрейме 1H. Каждая свеча соответствует одному часу. Переключение на 5M делает видимыми более короткие интервалы, но не гарантирует более точный прогноз.',question:'Что означает таймфрейм 1H?',options:['Одна свеча показывает один час','На графике только один час истории','Цена обновляется один раз в день'],answer:0,explain:'Верно: 1H означает, что каждая свеча формируется за один час.'},
+{title:'Японские свечи',goal:'Научиться читать тело и тени свечи.',theory:[['Четыре цены','У свечи есть цена открытия, закрытия, максимум и минимум за выбранный период.'],['Тело свечи','Тело показывает расстояние между открытием и закрытием. Если закрытие выше открытия, свечу обычно окрашивают в зелёный цвет; если ниже — в красный. Цвета можно настроить иначе.'],['Тени','Верхняя и нижняя тени показывают, насколько далеко цена отходила от тела в течение периода.']],example:'Если свеча открылась на 100, поднялась до 108, опускалась до 98 и закрылась на 105, тело идёт от 100 до 105, верхняя тень — до 108, нижняя — до 98.',question:'Что показывает тело свечи?',options:['Разницу между открытием и закрытием','Объём торгов','Время до следующей свечи'],answer:0,explain:'Именно тело показывает диапазон между ценой открытия и ценой закрытия.'},
+{title:'Тренд и структура рынка',goal:'Различать восходящее, нисходящее и боковое движение.',theory:[['Восходящий тренд','Часто формируются более высокие максимумы и более высокие минимумы. Это описание структуры, а не обещание дальнейшего роста.'],['Нисходящий тренд','Часто появляются более низкие максимумы и более низкие минимумы.'],['Боковое движение','Цена колеблется внутри диапазона без устойчивой последовательности новых максимумов и минимумов.']],example:'Если последовательные вершины находятся примерно на 100, 105 и 110, а впадины — на 95, 99 и 103, структура похожа на восходящую. Одной пары свечей для вывода мало.',question:'Какая структура чаще соответствует восходящему тренду?',options:['Более высокие максимумы и минимумы','Более низкие максимумы и минимумы','Одинаковая цена всё время'],answer:0,explain:'Восходящую структуру обычно описывают более высокими максимумами и минимумами.'},
+{title:'Поддержка и сопротивление',goal:'Понять, как отмечают ценовые зоны на графике.',theory:[['Поддержка','Зона, около которой снижение цены ранее замедлялось или сменялось отскоком. Это не гарантированный ценовой пол.'],['Сопротивление','Зона, около которой рост ранее замедлялся или сменялся снижением. Это не непреодолимый потолок.'],['Зоны, а не точные линии','Реакции рынка могут происходить в диапазоне цен. Уровни могут пробиваться и менять роль.']],example:'Если цена несколько раз разворачивалась около 50, можно отметить область поддержки около 50. Если затем цена уверенно проходит эту область, прежняя поддержка может стать сопротивлением при возврате.',question:'Как правильнее воспринимать поддержку и сопротивление?',options:['Как зоны возможной реакции цены','Как гарантированные границы','Как сигналы со стопроцентной точностью'],answer:0,explain:'Это зоны интереса, а не гарантии будущего поведения цены.'},
+{title:'Скользящие средние SMA и EMA',goal:'Разобраться в двух популярных индикаторах.',theory:[['SMA','Simple Moving Average — простая скользящая средняя. Она рассчитывает среднее значение цены за выбранное число последних периодов.'],['EMA','Exponential Moving Average — экспоненциальная средняя. Она придаёт больший вес более свежим значениям и обычно быстрее реагирует на изменения.'],['Периоды 20, 50 и 200','Число обозначает количество свечей, участвующих в расчёте. Значение зависит от таймфрейма: EMA 20 на 1H использует 20 часовых свечей.']],example:'Если цена находится выше SMA 50, это означает только то, что текущая цена выше рассчитанного среднего за 50 свечей. Само по себе это не является командой покупать или продавать.',question:'Чем EMA отличается от SMA?',options:['EMA сильнее учитывает свежие значения','EMA всегда точнее предсказывает цену','SMA показывает объём, а EMA — цену'],answer:0,explain:'EMA быстрее реагирует на новые данные, потому что придаёт им больший вес.'},
+{title:'RSI и MACD',goal:'Познакомиться с осцилляторами и их ограничениями.',theory:[['RSI','Индекс относительной силы оценивает скорость и величину недавних изменений цены. Часто используют шкалу от 0 до 100.'],['Условные зоны RSI','Уровни около 70 и 30 часто называют зонами повышенного и пониженного значения. Это не означает, что цена обязана развернуться.'],['MACD','Индикатор MACD сравнивает две экспоненциальные средние и помогает изучать импульс и его изменения. Он может запаздывать.']],example:'RSI около 75 говорит о сильном недавнем движении по выбранной методике. Но цена может продолжать двигаться в том же направлении, поэтому RSI нельзя использовать изолированно.',question:'Что измеряет RSI?',options:['Силу и скорость недавних изменений цены','Точное количество покупателей','Будущую цену инструмента'],answer:0,explain:'RSI оценивает недавнее движение цены, но не предсказывает будущее.'},
+{title:'Объём торгов',goal:'Понять, что может рассказать объём.',theory:[['Что такое объём','Объём отражает активность торгов за период. На разных рынках и платформах методика расчёта может различаться.'],['Сравнение с прошлым','Объём полезнее оценивать относительно предыдущих периодов, а не отдельно от цены.'],['Ограничения','Большой объём не 
