@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>TL — Trading Lab</title>
 <style>
-:root{--bg:#050608;--panel:#101318;--line:#282d36;--text:#f4f5f7;--muted:#9299a5;--red:#ff1838;--green:#00ed83}
+:root{--bg:#050608;--panel:#11151b;--line:#292f39;--text:#f4f5f7;--muted:#9299a5;--red:#ff1838;--green:#00ed83}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 70% 0%,#191c22,var(--bg) 45%);color:var(--text);font-family:Arial,sans-serif}
 header,main{width:min(100%,680px);margin:auto}
@@ -16,14 +16,13 @@ header{padding:16px 16px 8px}
 .topline{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--red)}
 .brand{display:flex;align-items:center;gap:12px;margin:12px 0 18px}
 .mark{font-size:60px;font-weight:950;letter-spacing:-8px}
-.mark .t{color:#050608;text-shadow:1px 0 #444,-1px 0 #222}
+.mark .t{color:#050608;text-shadow:1px 0 #555,-1px 0 #222}
 .mark .l{color:white}
 .brandcopy{border-left:2px solid var(--red);padding-left:12px}
 .brandcopy b{font-size:12px;letter-spacing:3px}
 .brandcopy span{display:block;color:var(--muted);font-size:9px;margin-top:6px}
 .hero{position:relative;overflow:hidden;min-height:155px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#090b0f,#202630,#07080a)}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 35px,#ffffff08 36px)}
-.hero-copy{position:relative;z-index:2;padding:22px;max-width:60%}
+.hero-copy{position:relative;z-index:2;padding:22px;max-width:65%}
 .hero-copy strong{font-size:17px}
 .hero-copy p{font-size:11px;color:#aab0ba;line-height:1.5}
 .car{position:absolute;width:55%;right:0;bottom:0}
@@ -34,17 +33,19 @@ h1{font-size:23px;margin:8px 0}h2{font-size:17px}h3{font-size:14px}
 p{line-height:1.5}
 .muted{color:var(--muted);font-size:12px}
 .pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#082719;color:#64f3ad;font-size:10px}
-button{border:0;border-radius:11px;padding:13px 14px;font-size:12px;font-weight:bold;cursor:pointer;color:white;background:var(--red)}
+button{border:0;border-radius:11px;padding:13px 14px;font-size:12px;font-weight:bold;cursor:pointer;color:white;background:var(--red);font-family:inherit}
+button:active{transform:scale(.98)}
 button:disabled{opacity:.45}
 .primary{width:100%;margin-top:10px;background:linear-gradient(100deg,#a9001d,#ff1738,#b50021)}
 .secondary{background:#171c24;border:1px solid #343b46}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:#0d1015;border:1px solid var(--line);border-radius:14px;padding:15px;min-height:90px;cursor:pointer}
+.tile:active{background:#202630}
 .tile .ico{font-size:22px;margin-bottom:7px}.tile b{display:block;font-size:13px}.tile small{color:var(--muted);font-size:11px}
 .stat{font-size:25px;font-weight:900;margin-top:5px}
 input,select,textarea{width:100%;padding:12px;background:#080a0d;color:white;border:1px solid #303640;border-radius:10px;margin:7px 0 12px;font:inherit}
 label{font-size:12px;color:#c5cbd4}
-.upload{display:block;text-align:center;border:1px dashed #626b78;border-radius:14px;padding:22px;background:#090b0f}
+.upload{display:block;text-align:center;border:1px dashed #626b78;border-radius:14px;padding:22px;background:#090b0f;cursor:pointer}
 .upload input{display:none}.upload .ico{font-size:30px}
 .preview{width:100%;max-height:280px;object-fit:contain;background:#050608;border-radius:10px;margin-top:12px}
 .hidden{display:none!important}
@@ -56,7 +57,7 @@ nav button{background:none;color:#89909b;padding:7px 2px;font-size:10px;flex:1}
 nav button.active{color:var(--red);background:#ff183812}
 footer{text-align:center;color:#646b76;font-size:10px;padding:16px}
 .progress-track{height:7px;background:#252a32;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,#ff1838,#00ed83);width:0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff1838,#00ed83);width:0;transition:width .2s}
 .lesson{padding:0;overflow:hidden}
 .lesson-head{padding:15px;display:flex;align-items:center;gap:12px;cursor:pointer}
 .lesson-number{width:34px;height:34px;border-radius:10px;background:#202630;display:grid;place-items:center;color:#ff5269;font-weight:bold;flex:none}
@@ -74,6 +75,7 @@ footer{text-align:center;color:#646b76;font-size:10px;padding:16px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="topline"><span>TRADING LAB / EDUCATION</span><span>TL SYSTEM</span></div>
  <div class="brand">
@@ -330,19 +332,329 @@ const lessons = [
 ];
 
 function showPage(id) {
- document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
  const page = $(id);
  if (!page) return;
+
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
  page.classList.add("active");
 
- document.querySelectorAll("nav button").forEach(button => {
-  button.classList.toggle("active", button.dataset.page === id);
+ document.querySelectorAll("nav button").forEach(b => {
+  b.classList.toggle("active", b.dataset.page === id);
  });
 
  if (id === "learn") renderLessons();
  if (id === "history") renderHistory();
  updateStats();
- window.scrollTo({top:0, behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll("
+function updateStats() {
+ $("total").textContent =
+history.length;
+ $("lessonsDone").textContent = completed.length + "/10";
+}
+
+function renderLessons() {
+ const list = $("lessonList");
+ list.innerHTML = "";
+ $("progressText").textContent = completed.length + " из 10";
+ $("progressFill").style.width = completed.length * 10 + "%";
+
+ lessons.forEach((lesson,index) => {
+  const unlocked = index === 0 || completed.includes(index-1);
+  const done = completed.includes(index);
+  const article = document.createElement("article");
+  article.className = "card lesson";
+
+  const head = document.createElement("div");
+  head.className = "lesson-head";
+  head.dataset.lesson = index;
+
+  const number = document.createElement("div");
+  number.className = "lesson-number";
+  number.textContent = done ? "✓" : index+1;
+
+  const info = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = lesson.title;
+  const subtitle = document.createElement("p");
+  subtitle.className = "muted";
+  subtitle.textContent = !unlocked ? "Сначала пройди предыдущий урок" : done ? "Урок завершён" : "Теория и тест";
+  info.append(title,subtitle);
+  head.append(number,info);
+  article.append(head);
+
+  if (openLessonId === index && unlocked) {
+   const body = document.createElement("div");
+   body.className = "lesson-body";
+
+   const theoryTitle = document.createElement("h4");
+   theoryTitle.textContent = "Теория";
+   const theory = document.createElement("p");
+   theory.textContent = lesson.theory;
+
+   const exampleTitle = document.createElement("h4");
+   exampleTitle.textContent = "Пример";
+   const example = document.createElement("div");
+   example.className = "example";
+   example.textContent = lesson.example;
+
+   const questionTitle = document.createElement("h4");
+   questionTitle.textContent = "Проверка знаний";
+   const question = document.createElement("p");
+   question.textContent = lesson.question;
+
+   body.append(theoryTitle,theory,exampleTitle,example,questionTitle,question);
+
+   lesson.options.forEach((option,i) => {
+    const b = document.createElement("button");
+    b.className = "quiz-option";
+    b.textContent = option;
+    b.dataset.answer = index + ":" + i;
+    if (quizAnswers[index] !== undefined) {
+     b.disabled = true;
+     if (i === lesson.answer) b.classList.add("correct");
+     else if (i === quizAnswers[index]) b.classList.add("wrong");
+    }
+    body.append(b);
+   });
+
+   if (quizAnswers[index] !== undefined) {
+    const feedback = document.createElement("p");
+    feedback.className = "quiz-feedback";
+    const right = quizAnswers[index] === lesson.answer;
+    feedback.textContent = right ? lesson.explain : "Неверно. Попробуй ещё раз.";
+    feedback.style.color = right ? "var(--green)" : "var(--red)";
+    body.append(feedback);
+
+    const action = document.createElement("button");
+    action.className = "primary";
+    if (right) {
+     action.textContent = index === 9 ? "ЗАВЕРШИТЬ КУРС" : "СЛЕДУЮЩИЙ УРОК";
+     action.dataset.next = index;
+    } else {
+     action.textContent = "ПОПРОБОВАТЬ ЕЩЁ РАЗ";
+     action.dataset.retry = index;
+    }
+    body.append(action);
+   }
+   article.append(body);
+  }
+  list.append(article);
+ });
+}
+
+function renderHistory() {
+ const list = $("historyList");
+ list.innerHTML = "";
+ if (!history.length) {
+  list.textContent = "Пока нет сохранённых разборов.";
+  return;
+ }
+ history.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = item.pair || "Без названия";
+  const date = document.createElement("p");
+  date.className = "muted";
+  date.textContent = item.date;
+  const detail = document.createElement("p");
+  detail.textContent = item.direction + " · " + item.timeframe;
+  card.append(title,date,detail);
+  list.append(card);
+ });
+}
+
+function sma(values,n) {
+ if (values.length < n) return null;
+ return values.slice(-n).reduce((a,b)=>a+b,0)/n;
+}
+
+function ema(values,n) {
+ if (values.length < n) return null;
+ const k = 2/(n+1);
+ let result = sma(values.slice(0,n),n);
+ for (let i=n;i<values.length;i++) {
+  result = values[i]*k + result*(1-k);
+ }
+ return result;
+}
+
+function calculate() {
+ const values = $("prices").value.split(/[,;\s]+/).filter(Boolean).map(Number);
+ if (values.length < 2 || values.some(v=>!Number.isFinite(v))) {
+  alert("Введи минимум две корректные цены.");
+  return;
+ }
+ const rows = $("averageRows");
+ rows.innerHTML = "";
+ [5,20,50,200].forEach(n=>{
+  const row = document.createElement("div");
+  row.className = "metric";
+  const name = document.createElement("span");
+  name.textContent = "Период " + n;
+  const value = document.createElement("strong");
+  const s = sma(values,n);
+  const e = ema(values,n);
+  value.textContent = s === null ? "Недостаточно данных" : "SMA " + s.toFixed(4) + " · EMA " + e.toFixed(4);
+  row.append(name,value);
+  rows.append(row);
+ });
+ $("averageResult").classList.remove("hidden");
+}
+
+function analyzeImage() {
+ if (!currentImage) {
+  alert("Сначала загрузи скриншот.");
+  return;
+ }
+ const img = new Image();
+ img.onload = ()=>{
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d",{willReadFrequently:true});
+  const scale = Math.min(1,300/img.width,300/img.height);
+  canvas.width = Math.max(1,Math.floor(img.width*scale));
+  canvas.height = Math.max(1,Math.floor(img.height*scale));
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let green=0,red=0;
+  for(let i=0;i<data.length;i+=4){
+   const r=data[i],g=data[i+1],b=data[i+2];
+   if(g>r*1.25 && g>b*1.1 && g>80) green++;
+   if(r>g*1.25 && r>b*1.1 && r>80) red++;
+  }
+  const direction = green>red ? "Зелёных областей больше" : red>green ? "Красных областей больше" : "Цвета примерно сбалансированы";
+  $("direction").textContent = direction;
+  $("greenCount").textContent = green;
+  $("redCount").textContent = red;
+  $("detail").textContent = "Инструмент: "+($("pair").value||"не указан")+". Таймфрейм: "+$("timeframe").value;
+  $("analysisResult").classList.remove("hidden");
+  lastAnalysis = {
+   pair:$("pair").value,
+   timeframe:$("timeframe").value,
+   direction,
+   date:new Date().toLocaleString("ru-RU")
+  };
+ };
+ img.onerror = ()=>alert("Не удалось открыть изображение.");
+ img.src = currentImage;
+}
+
+function saveAnalysis() {
+ if (!lastAnalysis) return;
+ history.unshift(lastAnalysis);
+ history = history.slice(0,100);
+ storeData("trade_history",history);
+ updateStats();
+ alert("Разбор сохранён!");
+}
+
+function answerQuestion(index,option) {
+ const lesson = lessons[index];
+ if (!lesson || completed.includes(index)) return;
+ quizAnswers[index] = option;
+ if (option === lesson.answer) {
+  completed.push(index);
+  completed.sort((a,b)=>a-b);
+  storeData("trade_lessons",completed);
+ }
+ renderLessons();
+ updateStats();
+}
+
+function retryQuestion(index) {
+ delete quizAnswers[index];
+ renderLessons();
+}
+
+function nextLesson(index) {
+ openLessonId = index < 9 ? index+1 : null;
+ renderLessons();
+ if (index === 9) alert("Ты завершил все 10 уроков!");
+}
+
+function clearHistory() {
+ if (!history.length) {
+  alert("История уже пустая.");
+  return;
+ }
+ if (!confirm("Очистить всю историю?")) return;
+ history = [];
+ storeData("trade_history",history);
+ renderHistory();
+ updateStats();
+}
+
+document.addEventListener("click",event=>{
+ const target = event.target;
+
+ const page = target.closest("[data-page]");
+ if (page) {
+  showPage(page.dataset.page);
+  return;
+ }
+
+ const go = target.closest("[data-go]");
+ if (go) {
+  showPage(go.dataset.go);
+  return;
+ }
+
+ const lesson = target.closest("[data-lesson]");
+ if (lesson) {
+  const index = Number(lesson.dataset.lesson);
+  if (index>0 && !completed.includes(index-1)) {
+   alert("Сначала пройди предыдущий урок.");
+   return;
+  }
+  openLessonId = openLessonId === index ? null : index;
+  renderLessons();
+  return;
+ }
+
+ const answer = target.closest("[data-answer]");
+ if (answer) {
+  const parts = answer.dataset.answer.split(":").map(Number);
+  answerQuestion(parts[0],parts[1]);
+  return;
+ }
+
+ const retry = target.closest("[data-retry]");
+ if (retry) {
+  retryQuestion(Number(retry.dataset.retry));
+  return;
+ }
+
+ const next = target.closest("[data-next]");
+ if (next) {
+  nextLesson(Number(next.dataset.next));
+ }
+});
+
+$("chartFile").addEventListener("change",event=>{
+ const file = event.target.files && event.target.files[0];
+ if (!file) return;
+ if (!file.type.startsWith("image/")) {
+  alert("Выбери изображение.");
+  return;
+ }
+ if (currentImage) URL.revokeObjectURL(currentImage);
+ currentImage = URL.createObjectURL(file);
+ $("preview").src = currentImage;
+ $("preview").classList.remove("hidden");
+ $("analysisResult").classList.add("hidden");
+});
+
+$("analyze").addEventListener("click",analyzeImage);
+$("saveAnalysis").addEventListener("click",saveAnalysis);
+$("calculate").addEventListener("click",calculate);
+$("clearHistory").addEventListener("click",clearHistory);
+
+renderLessons();
+renderHistory();
+updateStats();
+</script>
+</body>
+</html>
+
