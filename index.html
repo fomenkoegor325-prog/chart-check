@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>TL Trading Lab</title>
+<style>
+:root{
+ --bg:#080808;
+ --panel:#111;
+ --panel2:#171717;
+ --line:#292929;
+ --text:#f2f2f2;
+ --muted:#858585;
+ --green:#77d69b;
+ --red:#e46c6c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial, sans-serif;
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{
+ width:100%;
+ max-width:760px;
+ margin:auto;
+ padding:20px 16px 100px;
+}
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:28px;
+}
+.logo{
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:var(--green)}
+.status{
+ font-size:11px;
+ color:var(--green);
+ border:1px solid #28523a;
+ border-radius:20px;
+ padding:7px 10px;
+}
+.page{display:none}
+.page.active{display:block}
+h1{
+ font-size:27px;
+ margin:0 0 8px;
+}
+h2{
+ font-size:18px;
+ margin:0 0 14px;
+}
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+ margin-bottom:22px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:17px;
+ margin-bottom:13px;
+}
+.card-title{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:10px;
+}
+.stat-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:18px 0;
+}
+.stat{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:16px;
+}
+.stat strong{
+ display:block;
+ font-size:25px;
+ margin-bottom:5px;
+}
+.stat span{
+ color:var(--muted);
+ font-size:12px;
+}
+.primary{
+ width:100%;
+ border:0;
+ border-radius:11px;
+ padding:14px;
+ background:#dedede;
+ color:#080808;
+ font-weight:800;
+ margin-top:10px;
+}
+.primary:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+.secondary{
+ width:100%;
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:13px;
+ background:var(--panel2);
+ color:var(--text);
+ margin-top:9px;
+}
+.field{
+ display:block;
+ width:100%;
+ background:#090909;
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:13px;
+ color:var(--text);
+ outline:none;
+ margin-top:8px;
+}
+.field:focus{border-color:#777}
+label{
+ display:block;
+ font-size:12px;
+ color:var(--muted);
+ margin-top:15px;
+}
+.upload{
+ border:1px dashed #444;
+ border-radius:14px;
+ min-height:155px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:18px;
+ color:var(--muted);
+ cursor:pointer;
+}
+.upload strong{
+ color:var(--text);
+ margin-bottom:7px;
+}
+.upload input{display:none}
+#preview{
+ display:none;
+ width:100%;
+ max-height:330px;
+ object-fit:contain;
+ border-radius:12px;
+ margin-top:12px;
+ background:#050505;
+}
+.result{
+ display:none;
+ white-space:pre-wrap;
+ line-height:1.65;
+ font-size:14px;
+}
+.result.loading{color:var(--muted)}
+.result.error{color:var(--red)}
+.nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:10;
+ background:rgba(8,8,8,.96);
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:center;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+}
+.nav-inner{
+ width:100%;
+ max-width:760px;
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+}
+.nav button{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:10px;
+ padding:7px 2px;
+}
+.nav button span{
+ display:block;
+ font-size:19px;
+ margin-bottom:4px;
+}
+.nav button.active{color:var(--green)}
+.lesson{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:15px;
+ margin-bottom:9px;
+ cursor:pointer;
+}
+.lesson-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+.lesson small{color:var(--muted)}
+.lesson p{
+ color:var(--muted);
+ font-size:12px;
+ margin:8px 0 0;
+}
+.done{color:var(--green);font-size:12px}
+.history-item{
+ border-bottom:1px solid var(--line);
+ padding:13px 0;
+}
+.history-item:last-child{border:0}
+.history-item strong{font-size:14px}
+.history-item p{
+ color:var(--muted);
+ font-size:12px;
+ margin:6px 0 0;
+}
+.notice{
+ background:#151515;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:13px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+ margin-top:14px;
+}
+.empty{
+ color:var(--muted);
+ text-align:center;
+ padding:25px 10px;
+ font-size:13px;
+}
+.progress{
+ height:5px;
+ background:#292929;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+}
+.progress div{
+ height:100%;
+ width:0;
+ background:var(--green);
+ transition:width .2s;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:rgba(0,0,0,.85);
+ padding:20px;
+ overflow:auto;
+}
+.modal.show{display:block}
+.modal-box{
+ max-width:600px;
+ margin:35px auto;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:20px;
+}
+.modal-box p{
+ color:#c5c5c5;
+ line-height:1.7;
+ font-size:14px;
+}
+.close{
+ float:right;
+ border:0;
+ background:none;
+ color:var(--muted);
+ font-size:22px;
+}
+@media(min-width:600px){
+ .app{padding-top:28px}
+ .stat-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">TL<span>.</span></div>
+ <div class="status">● TRADING LAB</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <h1>Твоя лаборатория.</h1>
+ <div class="subtitle">Изучай графики. Разбирайся в рынке. Развивай навыки.</div>
+
+ <div class="card">
+  <div class="card-title">ОБУЧЕНИЕ</div>
+  <h2 id="homeProgress">0 из 10 уроков</h2>
+  <div class="progress"><div id="homeBar"></div></div>
+  <button class="secondary" onclick="showPage('learning')">Продолжить обучение</button>
+ </div>
+
+ <div class="stat-grid">
+  <div class="stat">
+   <strong id="statAnalyses">0</strong>
+   <span>Анализов выполнено</span>
+  </div>
+  <div class="stat">
+   <strong id="statLessons">0/10</strong>
+   <span>Уроков пройдено</span>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">АНАЛИЗ ГРАФИКА</div>
+  <h2>Разбери свой скриншот</h2>
+  <div class="subtitle">Загрузи изображение — ИИ поможет понять, что происходит на графике.</div>
+  <button class="primary" onclick="showPage('analysis')">Открыть анализ</button>
+ </div>
+
+ <div class="notice">
+  TL Trading Lab — учебный инструмент. Анализ ИИ может ошибаться и не является финансовой рекомендацией.
+ </div>
+</section>
+
+<section class="page" id="analysis">
+ <h1>Анализ графика</h1>
+ <div class="subtitle">Загрузи скриншот для учебного разбора.</div>
+
+ <div class="card">
+  <label class="upload" for="chartFile">
+   <strong>＋ Загрузить скриншот</strong>
+   <span>Нажми сюда, чтобы выбрать изображение</span>
+   <span style="font-size:11px;margin-top:8px">PNG, JPG или WebP</span>
+   <input id="chartFile" type="file" accept="image/png,image/jpeg,image/webp">
+  </label>
+  <img id="preview" alt="Предпросмотр графика">
+
+  <label for="pair">Название актива или пары</label>
+  <input class="field" id="pair" placeholder="Например: BTC/USDT">
+
+  <label for="timeframe">Таймфрейм</label>
+  <select class="field" id="timeframe">
+   <option value="Не указан">Не указан</option>
+   <option>1 минута</option>
+   <option>5 минут</option>
+   <option>15 минут</option>
+   <option>30 минут</option>
+   <option>1 час</option>
+   <option>4 часа</option>
+   <option>1 день</option>
+   <option>1 неделя</option>
+  </select>
+
+  <button class="primary" id="analyzeButton" onclick="analyzeChart()" disabled>
+   Анализировать
+  </button>
+  <button class="secondary" onclick="clearChart()">Очистить</button>
+ </div>
+
+ <div class="card" id="resultCard" style="display:none">
+  <div class="card-title">РЕЗУЛЬТАТ ИИ</div>
+  <div class="result" id="result"></div>
+ </div>
+
+ <div class="notice">
+  Чем чётче скриншот и лучше видны свечи и индикаторы, тем полезнее может быть разбор.
+ </div>
+</section>
+
+<section class="page" id="learning">
+ <h1>Обучение</h1>
+ <div class="subtitle">10 коротких уроков для знакомства с рынками.</div>
+ <div class="card">
+  <div class="card-title">ТВОЙ ПРОГРЕСС</div>
+  <h2 id="learningProgress">0 из 10 уроков</h2>
+  <div class="progress"><div id="learningBar"></div></div>
+ </div>
+ <div id="lessonList"></div>
+</section>
+
+<section class="page" id="history">
+ <h1>История</h1>
+ <div class="subtitle">Твои предыдущие учебные разборы.</div>
+ <div class="card">
+  <div id="historyList"></div>
+  <button class="secondary" onclick="clearHistory()">Очистить историю</button>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <h1>Настройки</h1>
+ <div class="subtitle">Информация о приложении и сохранённых данных.</div>
+
+ <div class="card">
+  <div class="card-title">ВЕРСИЯ</div>
+  <h2>TL Trading Lab 3.0</h2>
+  <div class="subtitle">Учебная лаборатория анализа графиков.</div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">ПОДКЛЮЧЕНИЕ ИИ</div>
+  <p style="font-size:13px;color:var(--muted);line-height:1.6">
+   Анализ выполняется через твой Cloudflare Worker. Секретные ключи в приложении не хранятся.
+  </p>
+  <button class="secondary" onclick="testConnection()">Проверить подключение</button>
+  <div id="connectionStatus" style="font-size:12px;color:var(--muted);margin-top:12px"></div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">ДАННЫЕ</div>
+  <button class="secondary" onclick="resetProgress()">Сбросить прогресс обучения</button>
+ </div>
+
+ <div class="notice">
+  Все уроки и история хранятся локально в браузере на этом устройстве.
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="nav">
+ <div class="nav-inner">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
+  <button data-page="analysis" onclick="showPage('analysis')"><span>⌁</span>График</button>
+  <button data-page="learning" onclick="showPage('learning')"><span>▤</span>Обучение</button>
+  <button data-page="history" onclick="showPage('history')"><span>◷</span>История</button>
+  <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Настройки</button>
+ </div>
+</nav>
+
+<div class="modal" id="lessonModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeLesson()">×</button>
+  <div class="card-title" id="lessonNumber"></div>
+  <h2 id="lessonTitle"></h2>
+  <p id="lessonText"></p>
+  <button class="primary" id="completeButton" onclick="completeLesson()">Отметить как пройденный</button>
+ </div>
+</div><script>
+const WORKER_URL =
+ "https://tiny-rain-c399chart-check-ai.fomenkoegor325.workers.dev/";
+
+const lessons = [
+ {
+  title:"Что такое финансовый рынок?",
+  text:"Финансовый рынок — место, где участники покупают и продают активы. К ним относятся акции, валюты, облигации и криптовалюты. Цена меняется под влиянием спроса, предложения, новостей и ожиданий участников."
+ },
+ {
+  title:"Что такое Bitcoin?",
+  text:"Bitcoin — первая широко известная децентрализованная криптовалюта. У него нет единого центрального банка. Переводы записываются в блокчейн — общую распределённую базу данных."
+ },
+ {
+  title:"Что такое биржа?",
+  text:"Биржа — площадка, где встречаются покупатели и продавцы. Она организует торги и помогает определять рыночную цену. У разных бирж свои правила, комиссии и доступные активы."
+ },
+ {
+  title:"Свечи японского графика",
+  text:"Свеча показывает движение цены за выбранный промежуток времени. Её тело отражает цену открытия и закрытия, а тени показывают максимум и минимум за этот период. Цвета свечей зависят от настроек графика."
+ },
+ {
+  title:"Тренд",
+  text:"Тренд — общее направление движения цены. Восходящий тренд характеризуется последовательностью более высоких максимумов и минимумов. Нисходящий — более низкими максимумами и минимумами. Боковое движение называют консолидацией."
+ },
+ {
+  title:"Поддержка и сопротивление",
+  text:"Поддержка — область, где цена раньше находила интерес покупателей. Сопротивление — область, где усиливался интерес продавцов. Это зоны, а не точные линии и не гарантированные точки разворота."
+ },
+ {
+  title:"Объём торгов",
+  text:"Объём показывает, сколько актива было проторговано за определённый период. Он помогает оценивать активность участников. Сам по себе большой объём не говорит, куда обязательно пойдёт цена."
+ },
+ {
+  title:"Индикаторы",
+  text:"Индикаторы рассчитываются на основе данных графика. Например, RSI помогает изучать силу движения, MACD — взаимосвязь скользящих средних, а EMA — среднюю цену с большим весом последних значений. Индикаторы могут запаздывать."
+ },
+ {
+  title:"Графические фигуры",
+  text:"Фигуры — повторяющиеся формы на графике: треугольники, каналы, двойные вершины и другие. Они помогают описывать поведение цены, но не гарантируют определённого результата."
+ },
+ {
+  title:"Риск и неопределённость",
+  text:"Любой анализ содержит неопределённость. Даже хорошо изученный график не позволяет точно знать будущее. Важно понимать ограничения анализа, не рисковать деньгами ради проверки гипотез и сначала учиться на исторических данных и симуляциях."
+ }
+];
+
+let selectedImage = null;
+let currentLesson = -1;
+
+function getStored(key, fallback){
+ try{
+  const value = localStorage.getItem(key);
+  return value ? JSON.parse(value) : fallback;
+ }catch(e){
+  return fallback;
+ }
+}
+
+let completed = getStored("tl_completed", []);
+let history = getStored("tl_history", []);
+
+function saveData(){
+ localStorage.setItem("tl_completed", JSON.stringify(completed));
+ localStorage.setItem("tl_history", JSON.stringify(history));
+}
+
+function showPage(name){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.toggle("active", page.id === name);
+ });
+ document.querySelectorAll(".nav button").forEach(button=>{
+  button.classList.toggle("active", button.dataset.page === name);
+ });
+ if(name === "home") updateStats();
+ if(name === "learning") renderLessons();
+ if(name === "history") renderHistory();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateStats(){
+ const count = completed.length;
+ const total = lessons.length;
+ document.getElementById("statAnalyses").textContent = history.length;
+ document.getElementById("statLessons").textContent = count + "/" + total;
+ document.getElementById("homeProgress").textContent =
+  count + " из " + total + " уроков";
+ document.getElementById("homeBar").style.width =
+  (count / total * 100) + "%";
+ document.getElementById("learningProgress").textContent =
+  count + " из " + total + " уроков";
+ document.getElementById("learningBar").style.width =
+  (count / total * 100) + "%";
+}
+
+function renderLessons(){
+ const container = document.getElementById("lessonList");
+ container.innerHTML = "";
+ lessons.forEach((lesson,index)=>{
+  const isDone = completed.includes(index);
+  const item = document.createElement("div");
+  item.className = "lesson";
+  item.innerHTML = `
+   <div class="lesson-top">
+    <strong>${index+1}. ${escapeHTML(lesson.title)}</strong>
+    <span class="${isDone ? "done" : ""}">
+     ${isDone ? "✓ Пройден" : "Открыть"}
+    </span>
+   </div>
+   <p>Урок ${index+1} · Учебный материал</p>
+  `;
+  item.addEventListener("click",()=>openLesson(index));
+  container.appendChild(item);
+ });
+ updateStats();
+}
+
+function openLesson(index){
+ currentLesson = index;
+ const lesson = lessons[index];
+ document.getElementById("lessonNumber").textContent =
+  "УРОК " + (index+1) + " ИЗ " + lessons.length;
+ document.getElementById("lessonTitle").textContent = lesson.title;
+ document.getElementById("lessonText").textContent = lesson.text;
+ const button = document.getElementById("completeButton");
+ button.textContent = completed.includes(index)
+  ? "Урок уже пройден"
+  : "Отметить как пройденный";
+ button.disabled = completed.includes(index);
+ document.getElementById("lessonModal").classList.add("show");
+}
+
+function closeLesson(){
+ document.getElementById("lessonModal").classList.remove("show");
+}
+
+function completeLesson(){
+ if(currentLesson < 0) return;
+ if(!completed.includes(currentLesson)){
+  completed.push(currentLesson);
+  saveData();
+ }
+ closeLesson();
+ renderLessons();
+ updateStats();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+document.getElementById("chartFile").addEventListener("change",async event=>{
+ const file = event.target.files[0];
+ if(!file) return;
+
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+  alert("Выбери изображение PNG, JPG или WebP.");
+  event.target.value = "";
+  return;
+ }
+
+ if(file.size > 12 * 1024 * 1024){
+  alert("Изображение слишком большое. Выбери файл до 12 МБ.");
+  event.target.value = "";
+  return;
+ }
+
+ try{
+  selectedImage = await prepareImage(file);
+  const preview = document.getElementById("preview");
+  preview.src = selectedImage;
+  preview.style.display = "block";
+  document.getElementById("analyzeButton").disabled = false;
+  document.getElementById("resultCard").style.display = "none";
+ }catch(error){
+  alert("Не удалось открыть изображение.");
+ }
+});
+
+function prepareImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader = new FileReader();
+  reader.onload = ()=>{
+   const img = new Image();
+   img.onload = ()=>{
+    const maxSide = 1400;
+    const scale = Math.min(1,maxSide / Math.max(img.width,img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.82));
+   };
+   img.onerror = reject;
+   img.src = reader.result;
+  };
+  reader.onerror = reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+async function analyzeChart(){
+ if(!selectedImage){
+  alert("Сначала загрузи скриншот.");
+  return;
+ }
+
+ const button = document.getElementById("analyzeButton");
+ const card = document.getElementById("resultCard");
+ const resultBox = document.getElementById("result");
+
+ button.disabled = true;
+ button.textContent = "Анализируем...";
+ card.style.display = "block";
+ resultBox.style.display = "block";
+ resultBox.className = "result loading";
+ resultBox.textContent = "Отправляем изображение в ИИ. Это может занять некоторое время...";
+
+ const pair = document.getElementById("pair").value.trim() || "Не указано";
+ const timeframe = document.getElementById("timeframe").value;
+
+ try{
+  const response = await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    image:selectedImage,
+    pair,
+    timeframe
+   })
+  });
+
+  let data;
+  try{
+   data = await response.json();
+  }catch(e){
+   throw new Error("Сервер вернул непонятный ответ.");
+  }
+
+  if(!response.ok || data.success === false){
+   throw new Error(data.details || data.error || "Ошибка сервера: " + response.status);
+  }
+
+  const analysis = extractAnalysis(data);
+  if(!analysis){
+   throw new Error("ИИ ответил, но текст анализа не найден.");
+  }
+
+  resultBox.className = "result";
+  resultBox.textContent = analysis;
+
+  history.unshift({
+   id:Date.now(),
+   pair,
+   timeframe,
+   date:new Date().toLocaleString("ru-RU"),
+   analysis
+  });
+
+  history = history.slice(0,30);
+  saveData();
+  updateStats();
+
+ }catch(error){
+  resultBox.className = "result error";
+  resultBox.textContent =
+   "Не удалось выполнить анализ.\n\n" +
+   (error.message || "Проверь подключение к интернету и настройки Worker.") +
+   "\n\nЕсли ошибка повторяется, проверь Worker и доступность модели.";
+ }finally{
+  button.disabled = false;
+  button.textContent = "Анализировать";
+ }
+}
+
+function extractAnalysis(data){
+ if(typeof data.analysis === "string" && data.analysis.trim()){
+  return data.analysis.trim();
+ }
+ const result = data.result;
+ if(typeof result === "string") return result;
+ if(result && typeof result.response === "string") return result.response;
+ if(result && typeof result.description === "string") return result.description;
+ if(result && result.result && typeof result.result.response === "string"){
+  return result.result.response;
+ }
+ return "";
+}function clearChart(){
+ selectedImage = null;
+ document.getElementById("chartFile").value = "";
+ document.getElementById("preview").src = "";
+ document.getElementById("preview").style.display = "none";
+ document.getElementById("analyzeButton").disabled = true;
+ document.getElementById("resultCard").style.display = "none";
+ document.getElementById("pair").value = "";
+ document.getElementById("timeframe").value = "Не указан";
+}
+
+function renderHistory(){
+ const container = document.getElementById("historyList");
+ container.innerHTML = "";
+
+ if(!history.length){
+  container.innerHTML = '<div class="empty">Здесь пока нет анализов.<br>Загрузи первый скриншот.</div>';
+  return;
+ }
+
+ history.forEach((item,index)=>{
+  const block = document.createElement("div");
+  block.className = "history-item";
+
+  const title = document.createElement("strong");
+  title.textContent = item.pair + " · " + item.timeframe;
+
+  const date = document.createElement("p");
+  date.textContent = item.date;
+
+  const open = document.createElement("button");
+  open.className = "secondary";
+  open.textContent = "Открыть результат";
+  open.addEventListener("click",()=>{
+   document.getElementById("resultCard").style.display = "block";
+   const resultBox = document.getElementById("result");
+   resultBox.style.display = "block";
+   resultBox.className = "result";
+   resultBox.textContent = item.analysis;
+   showPage("analysis");
+   document.getElementById("resultCard").style.display = "block";
+   document.getElementById("result").textContent = item.analysis;
+  });
+
+  block.appendChild(title);
+  block.appendChild(date);
+  block.appendChild(open);
+  container.appendChild(block);
+ });
+}
+
+function clearHistory(){
+ if(!history.length) return;
+ if(!confirm("Удалить всю историю анализов?")) return;
+ history = [];
+ saveData();
+ renderHistory();
+ updateStats();
+}
+
+async function testConnection(){
+ const status = document.getElementById("connectionStatus");
+ status.textContent = "Проверяем...";
+ status.style.color = "var(--muted)";
+
+ try{
+  const response = await fetch(WORKER_URL,{
+   method:"GET",
+   cache:"no-store"
+  });
+  const data = await response.json();
+
+  if(response.ok && data.status === "online"){
+   status.textContent = "✓ Worker доступен. Сервис отвечает.";
+   status.style.color = "var(--green)";
+  }else{
+   throw new Error("Неожиданный ответ сервера.");
+  }
+ }catch(error){
+  status.textContent = "Не удалось связаться с Worker: " + error.message;
+  status.style.color = "var(--red)";
+ }
+}
+
+function resetProgress(){
+ if(!confirm("Точно сбросить весь прогресс обучения?")) return;
+ completed = [];
+ saveData();
+ updateStats();
+ renderLessons();
+ alert("Прогресс обучения сброшен.");
+}
+
+document.getElementById("lessonModal").addEventListener("click",event=>{
+ if(event.target.id === "lessonModal") closeLesson();
+});
+
+updateStats();
+renderLessons();
+renderHistory();
+</script>
+</body>
+</html>
